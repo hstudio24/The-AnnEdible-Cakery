@@ -1626,14 +1626,32 @@
       if ('scrollRestoration' in history) {
         history.scrollRestoration = 'manual';
       }
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+      // Drop any #section in the URL so the browser doesn't jump to the middle
+      if (location.hash) {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+      const root = document.documentElement;
+      const prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto'; // override the smooth-scroll class so it jumps instantly
+      window.scrollTo(0, 0);
+      root.style.scrollBehavior = prev;
     }
+
+    // Always open at the top, even when returning to the page (refresh, back button, reopened tab)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    forceScrollTop();
+    document.addEventListener('DOMContentLoaded', forceScrollTop);
 
     window.addEventListener('load', () => {
       forceScrollTop();
       initScrollReveal();
       initMinDates();
       syncDeliveryConfig();
+      // Restore the language the visitor chose last time (survives refresh)
+      try {
+        const saved = localStorage.getItem('annedibleLang');
+        if (saved && I18N[saved] && saved !== currentLang) setLanguage(saved);
+      } catch (e) {}
       renderAll();
       updateCustomQuoteEstimate();
       document.getElementById('currentYear').textContent = String(new Date().getFullYear());
@@ -1641,7 +1659,10 @@
 
     window.addEventListener('pageshow', () => {
       forceScrollTop();
+      setTimeout(forceScrollTop, 50);
+      setTimeout(forceScrollTop, 250);
     });
+    window.addEventListener('pagehide', forceScrollTop);
 
     function initScrollReveal() {
       const observer = new IntersectionObserver(
@@ -1705,6 +1726,8 @@
           el.placeholder = I18N[lang][key];
         }
       });
+
+      try { localStorage.setItem('annedibleLang', lang); } catch (e) {}
 
       syncDeliveryConfig();
       renderAll();
