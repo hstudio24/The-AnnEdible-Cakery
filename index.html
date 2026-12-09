@@ -149,7 +149,7 @@
 
       <!-- Right Controls: Bilingual Switcher + Order Bag Trigger -->
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Bilingual Toggle (EN / 中文) -->
+        <!-- Bilingual Toggle (EN / 中文 / BM) -->
         <div
           class="inline-flex items-center rounded-full bg-oatWarm border border-sandBorder p-0.5 text-xs font-semibold"
           role="group"
@@ -170,6 +170,14 @@
             class="px-2.5 py-1.5 rounded-full transition-all text-espressoMuted hover:text-espresso"
           >
             中文
+          </button>
+          <button
+            type="button"
+            id="langMsBtn"
+            onclick="setLanguage('ms')"
+            class="px-2.5 py-1.5 rounded-full transition-all text-espressoMuted hover:text-espresso"
+          >
+            BM
           </button>
         </div>
 
@@ -1312,15 +1320,136 @@
         tagLessSweet: '减糖配方',
         tagNutFree: '无坚果',
         tagSignature: '招牌推荐'
+      },
+      ms: {
+        brandSub: 'Sulaman Square · KK',
+        navMenu: 'Menu & Kek',
+        navCustom: 'Kek Tempahan',
+        navClasses: 'Kelas & Acara',
+        navLocation: 'Lokasi',
+        orderBag: 'Beg',
+        halalBadge: 'Mesra Muslim · Bahan Halal',
+        noDmNote: 'Tempahan WhatsApp Sahaja · 9pg–9mlm',
+        heroTitle: 'Kek bersinar mentari, pastri hangat & detik kafe yang tenang di Sulaman.',
+        heroSubtitle: 'Dibakar setiap hari di Wisma D, Sulaman Square, Kota Kinabalu. Daripada kek perayaan bermanis seimbang dan brownies pekat kepada hidangan kafe tempatan yang menyelerakan—disusun supaya tempahan WhatsApp mudah dibuat.',
+        ctaExplore: 'Terokai Menu & Kek',
+        ctaCustom: 'Pembina Kek Tempahan',
+        hoursLabel: 'Setiap hari, 9:00 pagi – 9:00 malam',
+        addressShort: 'Wisma D, Sulaman Square, KK',
+        studioBadge: 'Sulaman Square · Est. KK',
+        freshPicksTitle: 'Pilihan Segar · Siap Esok',
+        freshPicksDesc: 'Bakar tambahan terhad & kegemaran ramai disediakan untuk pengambilan keesokan hari di Wisma D.',
+        viewAllFresh: 'Tapis Pilihan Esok',
+        menuEyebrow: 'Pastri Harian & Pra-tempahan',
+        menuHeading: 'Kek, Bakeri & Dapur Kafe',
+        menuSub: 'Pilih saiz atau varian pada mana-mana item, tambah ke Beg Tempahan, dan jana tiket WhatsApp berstruktur dalam beberapa saat.',
+        customBadge: 'Tanpa Berbalas-balas DM',
+        customTitle: 'Pembina Sebut Harga Kek Tempahan',
+        customDesc: 'Merancang hari jadi, hantaran atau sambutan kecil di Kota Kinabalu? Pilih saiz, perisa, gaya buttercream dan tarikh untuk melihat anggaran harga dan hantar butiran lengkap terus ke WhatsApp.',
+        customRuleTitle: 'Nota Tempoh Siap & Halal',
+        customRuleBody: 'Kek tempahan memerlukan notis sekurang-kurangnya 3 hari. Semua span, krim dan hiasan menggunakan bahan mesra Muslim / bersumberkan halal.',
+        lblTier: '1. Tingkat / Saiz',
+        lblFlavor: '2. Perisa Asas',
+        flavorChoc: 'Coklat Belgium (+RM10)',
+        flavorPandan: 'Pandan Gula Melaka (+RM8)',
+        flavorBerry: 'Strawberi Shortcake (+RM12)',
+        flavorEarl: 'Earl Grey Lavender (+RM10)',
+        flavorPistachio: 'Pistachio Mawar (+RM18)',
+        lblStyle: '3. Gaya Reka Bentuk',
+        styleMinimal: 'Buttercream Korea Minimalis',
+        styleFloral: 'Bunga Segar (+RM25)',
+        styleFondant: 'Fondant Tempahan / Tema (+RM45)',
+        lblEventDate: '4. Tarikh Majlis (Min. Notis 3 Hari)',
+        min3DayHint: 'Tarikh terawal ditetapkan automatik pada +3 hari.',
+        lblInscription: '5. Topper Kek / Ucapan',
+        inscriptionPlaceholder: 'cth. Selamat Ulang Tahun ke-21 Amina · Topper akrilik',
+        estRangeLabel: 'Anggaran Julat Harga',
+        estRangeNote: 'Sebut harga akhir disahkan di WhatsApp berdasarkan butiran rumit atau topper tempahan.',
+        sendCustomWa: 'Hantar Sebut Harga Kek ke WhatsApp',
+        classBadge: 'Bengkel & Meja Pencuci Mulut',
+        classTitle: 'Kelas Membakar & Acara Persendirian',
+        classDesc: 'Pelajari asas pastri di studio Sulaman Square kami atau tempah meja pencuci mulut untuk majlis perkahwinan, hari jadi dan acara korporat di KK.',
+        lblSession: 'Jenis Sesi',
+        sessWeekend: 'Kelas Pastri & Kek Hujung Minggu',
+        sessKids: 'Bengkel Membakar Kanak-kanak/Remaja',
+        sessEvent: 'Acara Persendirian / Meja Pencuci Mulut',
+        lblPrefDate: 'Tarikh Pilihan',
+        lblPax: 'Bilangan Tetamu',
+        sessionNotePlaceholder: 'Nama atau catatan anda (pilihan)',
+        btnEnquireWa: 'Tanya di WhatsApp',
+        footerDesc: 'Kedai kek & kafe artisan di Sulaman Square, Kota Kinabalu. Bahan mesra Muslim, tempat duduk makan di kedai yang tenang, dan tempahan WhatsApp berstruktur.',
+        visitUs: 'Kunjungi Kami',
+        dailyHoursFull: 'Waktu: Setiap hari, 9:00 pagi – 9:00 malam',
+        getDirections: 'Arah Google Maps',
+        connectTitle: 'Hubungi',
+        bagDrawerTitle: 'Beg Tempahan Anda',
+        bagDrawerSub: 'Wisma D, Sulaman Square · 9:00 pagi – 9:00 malam',
+        emptyBagTitle: 'Beg anda masih kosong',
+        emptyBagDesc: 'Tambah kek perayaan, brownies, pastri atau minuman kafe untuk membina tiket tempahan anda.',
+        browseMenuBtn: 'Lihat Menu',
+        lblOrderNotes: 'Ucapan Kek / Lilin / Nota Khas',
+        orderNotesPlaceholder: 'cth. \'Selamat Hari Jadi Kak Ani\', 1 lilin nombor \'5\'',
+        lblCustName: 'Nama Anda *',
+        custNamePlaceholder: 'cth. Nurul Aisyah',
+        lblCustPhone: 'Nombor WhatsApp *',
+        custPhonePlaceholder: 'cth. +60 12-345 6789',
+        lblFulfillment: 'Kaedah Penerimaan',
+        pickupTitle: 'Ambil Sendiri',
+        pickupSub: 'Wisma D, Sulaman Square',
+        deliveryTitle: 'Penghantaran Rider',
+        deliveryDisabledSub: 'GrabExpress / Lalamove',
+        deliveryEnabledSub: 'GrabExpress / Kereta Lalamove',
+        lblPaymentMethod: 'Kaedah Pembayaran',
+        duitNowLabel: 'DuitNow QR / Pindahan',
+        duitNowSub: 'Muat naik slip diperlukan',
+        payCounterLabel: 'Bayar di Kaunter',
+        payCounterSub: 'Ambil sendiri sahaja',
+        lblPaymentPlan: 'Pelan Pembayaran',
+        deliveryFullLock: 'Bayaran penuh 100% diperlukan untuk Penghantaran',
+        accHolderTitle: 'The AnnEdible Cakery (Maybank / DuitNow)',
+        copyAccBtn: 'Salin',
+        slipInstruct: 'Muat naik tangkapan skrin slip pindahan anda di bawah untuk menjana e-resit.',
+        lblUploadSlip: 'Muat Naik Tangkapan Skrin Slip Pembayaran *',
+        slipVerifiedReady: 'Slip dilampirkan · Sedia untuk resit',
+        removeSlip: 'Buang',
+        subtotalLabel: 'Jumlah Kecil',
+        payNowLabel: 'Bayar Sekarang',
+        balanceDueLabel: 'Baki Perlu Dibayar',
+        genReceiptBtn: 'Jana E-Resit Rasmi',
+        anyQuestionsNote: 'Ada soalan?',
+        contactUsWaLink: 'Hubungi kami di WhatsApp',
+        officialReceiptTag: 'E-Resit Rasmi',
+        rcptTxnId: 'ID Transaksi',
+        rcptTimestamp: 'Cap Masa',
+        rcptCustomer: 'Pelanggan',
+        rcptFulfill: 'Penerimaan & Pembayaran',
+        rcptNoteLabel: 'Nota:',
+        paidNowLabel: 'Dibayar Sekarang',
+        rcptSlipAttached: 'Slip Pembayaran Dilampirkan',
+        rcptVerifyNote: 'Sertakan resit & slip ini di WhatsApp',
+        saveReceiptBtn: 'Simpan Resit (PNG)',
+        shareReceiptBtn: 'Kongsi Resit',
+        sendTicketWaBtn: 'Hantar Tiket Tempahan ke WhatsApp',
+        addToBag: 'Tambah ke Beg',
+        addedToast: 'Ditambah ke Beg Tempahan',
+        copiedToast: 'Nombor akaun disalin',
+        slipRequiredToast: 'Sila muat naik tangkapan skrin slip pembayaran untuk tempahan DuitNow',
+        custRequiredToast: 'Sila masukkan nama dan nombor WhatsApp anda',
+        leadReadyTomorrow: 'Siap Esok',
+        lead2Days: 'Pra-tempahan 2 Hari',
+        lead3Days: 'Pra-tempahan 3 Hari',
+        tagLessSweet: 'Kurang Manis',
+        tagNutFree: 'Bebas Kacang',
+        tagSignature: 'Signature'
       }
     };
 
     const CATEGORIES = [
-      { id: 'all', en: 'All', zh: '全部' },
-      { id: 'fresh', en: 'Fresh Picks (Tomorrow)', zh: '明日现货' },
-      { id: 'whole', en: 'Whole Celebration Cakes', zh: '整颗庆典蛋糕' },
-      { id: 'pastries', en: 'Daily Pastries & Tarts', zh: '每日糕点与塔' },
-      { id: 'cafe', en: 'Café Meals & Drinks', zh: '咖啡简餐与饮品' }
+      { id: 'all', en: 'All', zh: '全部', ms: 'Semua' },
+      { id: 'fresh', en: 'Fresh Picks (Tomorrow)', zh: '明日现货', ms: 'Pilihan Segar (Esok)' },
+      { id: 'whole', en: 'Whole Celebration Cakes', zh: '整颗庆典蛋糕', ms: 'Kek Perayaan Penuh' },
+      { id: 'pastries', en: 'Daily Pastries & Tarts', zh: '每日糕点与塔', ms: 'Pastri & Tart Harian' },
+      { id: 'cafe', en: 'Café Meals & Drinks', zh: '咖啡简餐与饮品', ms: 'Hidangan & Minuman Kafe' }
     ];
 
     const MENU_ITEMS = [
@@ -1332,12 +1461,14 @@
         tags: ['tagLessSweet', 'tagSignature'],
         titleEn: 'Pandan Gula Melaka Chiffon Cake',
         titleZh: '班兰椰糖戚风蛋糕',
+        titleMs: 'Kek Chiffon Pandan Gula Melaka',
         descEn: 'Fragrant pandan sponge layered with Borneo gula melaka caramel & light whipped cream.',
         descZh: '清香班兰蛋糕胚搭配砂拉越椰糖焦糖与轻盈鲜奶油。',
+        descMs: 'Span pandan wangi berlapis karamel gula melaka Borneo & krim putar yang ringan.',
         img: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80',
         variants: [
-          { labelEn: '6" (6–8 pax)', labelZh: '6寸 (6–8人)', price: 78 },
-          { labelEn: '8" (10–14 pax)', labelZh: '8寸 (10–14人)', price: 118 }
+          { labelEn: '6" (6–8 pax)', labelZh: '6寸 (6–8人)', labelMs: '6" (6–8 orang)', price: 78 },
+          { labelEn: '8" (10–14 pax)', labelZh: '8寸 (10–14人)', labelMs: '8" (10–14 orang)', price: 118 }
         ]
       },
       {
@@ -1348,12 +1479,14 @@
         tags: ['tagSignature'],
         titleEn: 'Belgian Chocolate Ganache Cake',
         titleZh: '比利时黑巧甘纳许蛋糕',
+        titleMs: 'Kek Ganache Coklat Belgium',
         descEn: 'Velvety dark cocoa sponge finished with glossy dark chocolate ganache.',
         descZh: '浓郁可可蛋糕体淋上丝滑黑巧克力甘纳许。',
+        descMs: 'Span koko gelap yang lembut disalut ganache coklat gelap berkilat.',
         img: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=800&q=80',
         variants: [
-          { labelEn: '6" (6–8 pax)', labelZh: '6寸 (6–8人)', price: 85 },
-          { labelEn: '8" (10–14 pax)', labelZh: '8寸 (10–14人)', price: 128 }
+          { labelEn: '6" (6–8 pax)', labelZh: '6寸 (6–8人)', labelMs: '6" (6–8 orang)', price: 85 },
+          { labelEn: '8" (10–14 pax)', labelZh: '8寸 (10–14人)', labelMs: '8" (10–14 orang)', price: 128 }
         ]
       },
       {
@@ -1364,12 +1497,14 @@
         tags: ['tagLessSweet', 'tagNutFree'],
         titleEn: 'Cloud Strawberry Shortcake',
         titleZh: '轻盈草莓奶油蛋糕',
+        titleMs: 'Kek Strawberi Shortcake Awan',
         descEn: 'Airy vanilla sponge, fresh strawberries, and low-sugar Chantilly cream.',
         descZh: '蓬松香草蛋糕搭配新鲜草莓与低糖香缇奶油。',
+        descMs: 'Span vanila gebu, strawberi segar dan krim Chantilly rendah gula.',
         img: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=800&q=80',
         variants: [
-          { labelEn: '6" (6–8 pax)', labelZh: '6寸 (6–8人)', price: 88 },
-          { labelEn: '8" (10–14 pax)', labelZh: '8寸 (10–14人)', price: 132 }
+          { labelEn: '6" (6–8 pax)', labelZh: '6寸 (6–8人)', labelMs: '6" (6–8 orang)', price: 88 },
+          { labelEn: '8" (10–14 pax)', labelZh: '8寸 (10–14人)', labelMs: '8" (10–14 orang)', price: 132 }
         ]
       },
       {
@@ -1380,12 +1515,14 @@
         tags: ['tagLessSweet', 'tagSignature'],
         titleEn: 'Crinkle Fudge Brownies (Box of 6)',
         titleZh: '酥脆裂纹浓情布朗尼 (6块装)',
+        titleMs: 'Brownies Fudge Retak (Kotak 6)',
         descEn: 'Balanced-sweet dark chocolate brownies with a crisp crackly top and fudgy center.',
         descZh: '甜度适中的黑巧布朗尼，拥有酥脆裂纹表皮与湿润内芯。',
+        descMs: 'Brownies coklat gelap bermanis seimbang dengan permukaan rangup retak dan bahagian tengah fudgy.',
         img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80',
         variants: [
-          { labelEn: 'Box of 6', labelZh: '6块礼盒', price: 36 },
-          { labelEn: 'Box of 12', labelZh: '12块礼盒', price: 68 }
+          { labelEn: 'Box of 6', labelZh: '6块礼盒', labelMs: 'Kotak 6', price: 36 },
+          { labelEn: 'Box of 12', labelZh: '12块礼盒', labelMs: 'Kotak 12', price: 68 }
         ]
       },
       {
@@ -1396,12 +1533,14 @@
         tags: ['tagLessSweet', 'tagNutFree'],
         titleEn: 'Caramelized Basque Cheesecake',
         titleZh: '焦香巴斯克芝士蛋糕',
+        titleMs: 'Kek Keju Basque Karamel',
         descEn: 'Charred top, creamy molten center, and gentle sweetness.',
         descZh: '焦香表层搭配绵密流心芝士，甜而不腻。',
+        descMs: 'Permukaan hangus, bahagian tengah keju berkrim yang lembut dan kemanisan yang sederhana.',
         img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80',
         variants: [
-          { labelEn: 'Slice', labelZh: '单块', price: 16 },
-          { labelEn: 'Whole 6"', labelZh: '整颗 6寸', price: 82 }
+          { labelEn: 'Slice', labelZh: '单块', labelMs: 'Hirisan', price: 16 },
+          { labelEn: 'Whole 6"', labelZh: '整颗 6寸', labelMs: 'Penuh 6"', price: 82 }
         ]
       },
       {
@@ -1412,12 +1551,14 @@
         tags: ['tagNutFree'],
         titleEn: 'Flaky French Butter Croissant',
         titleZh: '层层酥香法式牛油可颂',
+        titleMs: 'Croissant Mentega Perancis Berlapis',
         descEn: 'Honeycomb interior with golden laminated pastry layers baked fresh each morning.',
         descZh: '蜂窝气孔分明、层层酥脆，每日清晨新鲜出炉。',
+        descMs: 'Bahagian dalam seperti sarang lebah dengan lapisan pastri keemasan, dibakar segar setiap pagi.',
         img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80',
         variants: [
-          { labelEn: '1 pc', labelZh: '1 个', price: 9.5 },
-          { labelEn: 'Box of 4', labelZh: '4 个装', price: 35 }
+          { labelEn: '1 pc', labelZh: '1 个', labelMs: '1 biji', price: 9.5 },
+          { labelEn: 'Box of 4', labelZh: '4 个装', labelMs: 'Kotak 4', price: 35 }
         ]
       },
       {
@@ -1428,11 +1569,13 @@
         tags: ['tagSignature'],
         titleEn: 'Aromatic Sarawak Laksa Bowl',
         titleZh: '砂拉越香浓叻沙面',
+        titleMs: 'Mangkuk Laksa Sarawak Aromatik',
         descEn: 'Spiced herbal prawn-poultry broth with vermicelli, shredded chicken, egg & lime.',
         descZh: '浓郁香料汤底配米线、鸡丝、蛋丝与酸柑，暖胃舒心。',
+        descMs: 'Kuah herba berempah udang-ayam bersama bihun, ayam carik, telur & limau kasturi.',
         img: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80',
         variants: [
-          { labelEn: 'Regular Bowl', labelZh: '标准碗', price: 16.9 }
+          { labelEn: 'Regular Bowl', labelZh: '标准碗', labelMs: 'Mangkuk Biasa', price: 16.9 }
         ]
       },
       {
@@ -1443,17 +1586,27 @@
         tags: ['tagLessSweet', 'tagNutFree'],
         titleEn: 'Signature Café Latte',
         titleZh: '招牌拿铁咖啡',
+        titleMs: 'Latte Kafe Signature',
         descEn: 'Smooth espresso folded into steamed milk to pair with cakes and pastries.',
         descZh: '顺滑浓缩咖啡融合细腻奶泡，与蛋糕糕点绝配。',
+        descMs: 'Espresso lembut dilarutkan dalam susu berwap, sepadan dengan kek dan pastri.',
         img: 'https://images.unsplash.com/photo-1541167760496-162955ed8a9f?auto=format&fit=crop&w=800&q=80',
         variants: [
-          { labelEn: 'Hot', labelZh: '热饮', price: 10 },
-          { labelEn: 'Iced', labelZh: '冰饮', price: 11.5 }
+          { labelEn: 'Hot', labelZh: '热饮', labelMs: 'Panas', price: 10 },
+          { labelEn: 'Iced', labelZh: '冰饮', labelMs: 'Ais', price: 11.5 }
         ]
       }
     ];
 
     let currentLang = 'en';
+    // Language helpers: pick(obj,'title') -> obj.titleMs / titleZh / titleEn ; tr(en, zh, ms) -> inline string
+    function pick(obj, base) {
+      const sfx = currentLang === 'zh' ? 'Zh' : currentLang === 'ms' ? 'Ms' : 'En';
+      return obj[base + sfx] || obj[base + 'En'];
+    }
+    function tr(en, zh, ms) {
+      return currentLang === 'zh' ? zh : currentLang === 'ms' ? ms : en;
+    }
     let currentCategory = 'all';
     const selectedVariantIndex = {};
     MENU_ITEMS.forEach(item => { selectedVariantIndex[item.id] = 0; });
@@ -1525,21 +1678,17 @@
     }
 
     // =========================================================================
-    // 3. BILINGUAL SWITCHER (EN / 中文) & TOAST HELPER
+    // 3. BILINGUAL SWITCHER (EN / 中文 / BM) & TOAST HELPER
     // =========================================================================
     function setLanguage(lang) {
       currentLang = lang;
-      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+      document.documentElement.lang = { en: 'en', zh: 'zh-Hans', ms: 'ms' }[lang];
 
-      const enBtn = document.getElementById('langEnBtn');
-      const zhBtn = document.getElementById('langZhBtn');
-      if (lang === 'en') {
-        enBtn.className = 'px-2.5 py-1.5 rounded-full transition-all bg-espresso text-oat';
-        zhBtn.className = 'px-2.5 py-1.5 rounded-full transition-all text-espressoMuted hover:text-espresso';
-      } else {
-        zhBtn.className = 'px-2.5 py-1.5 rounded-full transition-all bg-espresso text-oat';
-        enBtn.className = 'px-2.5 py-1.5 rounded-full transition-all text-espressoMuted hover:text-espresso';
-      }
+      const BTN_ON = 'px-2.5 py-1.5 rounded-full transition-all bg-espresso text-oat';
+      const BTN_OFF = 'px-2.5 py-1.5 rounded-full transition-all text-espressoMuted hover:text-espresso';
+      document.getElementById('langEnBtn').className = lang === 'en' ? BTN_ON : BTN_OFF;
+      document.getElementById('langZhBtn').className = lang === 'zh' ? BTN_ON : BTN_OFF;
+      document.getElementById('langMsBtn').className = lang === 'ms' ? BTN_ON : BTN_OFF;
 
       // Translate static text nodes
       document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -1591,7 +1740,7 @@
       const container = document.getElementById('categoryTabs');
       container.innerHTML = CATEGORIES.map((cat) => {
         const active = currentCategory === cat.id;
-        const label = currentLang === 'zh' ? cat.zh : cat.en;
+        const label = (cat[currentLang] || cat.en);
         return `
           <button
             type="button"
@@ -1614,9 +1763,9 @@
       const strip = document.getElementById('freshPicksStrip');
       const freshItems = MENU_ITEMS.filter((i) => i.freshTomorrow);
       strip.innerHTML = freshItems.map((item) => {
-        const title = currentLang === 'zh' ? item.titleZh : item.titleEn;
+        const title = pick(item, 'title');
         const v = item.variants[0];
-        const vLabel = currentLang === 'zh' ? v.labelZh : v.labelEn;
+        const vLabel = pick(v, 'label');
         return `
           <div class="min-w-[240px] sm:min-w-[270px] bg-oat border border-sandBorder rounded-2xl p-3 flex items-center gap-3 shrink-0">
             <img
@@ -1656,8 +1805,8 @@
       const filtered = MENU_ITEMS.filter((item) => item.categories.includes(currentCategory));
 
       grid.innerHTML = filtered.map((item) => {
-        const title = currentLang === 'zh' ? item.titleZh : item.titleEn;
-        const desc = currentLang === 'zh' ? item.descZh : item.descEn;
+        const title = pick(item, 'title');
+        const desc = pick(item, 'desc');
         const leadLabel = I18N[currentLang][item.leadKey] || item.leadKey;
         const activeIdx = selectedVariantIndex[item.id] || 0;
         const activeVariant = item.variants[activeIdx] || item.variants[0];
@@ -1670,7 +1819,7 @@
         const variantsHtml = item.variants.length > 1
           ? `<div class="flex flex-wrap gap-1.5 mt-3">
               ${item.variants.map((v, idx) => {
-                const vText = currentLang === 'zh' ? v.labelZh : v.labelEn;
+                const vText = pick(v, 'label');
                 const isSel = idx === activeIdx;
                 return `
                   <button
@@ -1687,7 +1836,7 @@
                 `;
               }).join('')}
             </div>`
-          : `<div class="mt-3 text-xs text-espressoMuted font-medium">${currentLang === 'zh' ? item.variants[0].labelZh : item.variants[0].labelEn}</div>`;
+          : `<div class="mt-3 text-xs text-espressoMuted font-medium">${pick(item.variants[0], 'label')}</div>`;
 
         return `
           <article class="bg-oatCard border border-sandBorder rounded-3xl overflow-hidden shadow-card flex flex-col justify-between hover:border-terracotta/40 transition-colors">
@@ -1717,7 +1866,7 @@
 
             <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 flex items-center justify-between gap-3 border-t border-sandBorder/60">
               <div>
-                <span class="text-[11px] text-espressoMuted block">${currentLang === 'zh' ? '价格' : 'Price'}</span>
+                <span class="text-[11px] text-espressoMuted block">${tr('Price', '价格', 'Harga')}</span>
                 <span class="text-base sm:text-lg font-bold text-espresso">RM ${activeVariant.price.toFixed(2)}</span>
               </div>
               <button
@@ -1807,12 +1956,12 @@
         fulfillmentMethod = 'pickup';
         delBtn.disabled = true;
         delBtn.classList.add('opacity-65', 'cursor-not-allowed');
-        badge.textContent = currentLang === 'zh' ? '即将推出' : 'Coming Soon';
+        badge.textContent = tr('Coming Soon', '即将推出', 'Akan Datang');
         subText.textContent = I18N[currentLang].deliveryDisabledSub;
       } else {
         delBtn.disabled = false;
         delBtn.classList.remove('opacity-65', 'cursor-not-allowed');
-        badge.textContent = currentLang === 'zh' ? '已开通' : 'Available';
+        badge.textContent = tr('Available', '已开通', 'Tersedia');
         badge.className = 'text-[10px] px-1.5 py-0.5 rounded-full bg-sageLight text-sage font-bold';
         subText.textContent = I18N[currentLang].deliveryEnabledSub;
       }
@@ -1987,8 +2136,8 @@
         const item = MENU_ITEMS.find((m) => m.id === entry.itemId);
         if (!item) return '';
         const variant = item.variants[entry.variantIndex] || item.variants[0];
-        const title = currentLang === 'zh' ? item.titleZh : item.titleEn;
-        const vLabel = currentLang === 'zh' ? variant.labelZh : variant.labelEn;
+        const title = pick(item, 'title');
+        const vLabel = pick(variant, 'label');
         const lineTotal = variant.price * entry.qty;
 
         return `
@@ -2057,7 +2206,7 @@
       const dd = String(now.getDate()).padStart(2, '0');
       const rand4 = String(Math.floor(1000 + Math.random() * 9000));
       const txnId = `ANN-${yyyy}${mm}${dd}-${rand4}`;
-      const timestampStr = now.toLocaleString(currentLang === 'zh' ? 'zh-CN' : 'en-MY', {
+      const timestampStr = now.toLocaleString(({ en: 'en-MY', zh: 'zh-CN', ms: 'ms-MY' })[currentLang], {
         dateStyle: 'medium',
         timeStyle: 'short'
       });
@@ -2078,8 +2227,8 @@
       const lines = orderBag.map((entry) => {
         const item = MENU_ITEMS.find((m) => m.id === entry.itemId);
         const variant = item.variants[entry.variantIndex] || item.variants[0];
-        const title = currentLang === 'zh' ? item.titleZh : item.titleEn;
-        const vLabel = currentLang === 'zh' ? variant.labelZh : variant.labelEn;
+        const title = pick(item, 'title');
+        const vLabel = pick(variant, 'label');
         return {
           name: `${title} (${vLabel})`,
           qty: entry.qty,
@@ -2323,7 +2472,7 @@
       e.preventDefault();
       const dateInput = document.getElementById('customEventDate');
       if (!dateInput.value || dateInput.value < dateInput.min) {
-        showToast(currentLang === 'zh' ? '请至少提前 3 天选择日期' : 'Please pick a date at least 3 days ahead');
+        showToast(tr('Please pick a date at least 3 days ahead', '请至少提前 3 天选择日期', 'Sila pilih tarikh sekurang-kurangnya 3 hari lebih awal'));
         return;
       }
 
