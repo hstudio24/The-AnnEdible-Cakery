@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The AnnEdible Cakery — Sulaman Square, Kota Kinabalu</title>
+
+  <!-- Google Fonts: Fraunces (Editorial Serif) & Plus Jakarta Sans (Clean Geometric Sans) + Noto Sans SC for Chinese -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            oat: '#FAF7F2',
+            oatCard: '#FFFDF9',
+            oatWarm: '#F2ECE1',
+            espresso: '#231F1E',
+            espressoMuted: '#635A56',
+            terracotta: '#C86D51',
+            terracottaDark: '#AD573D',
+            sage: '#5C7A67',
+            sageLight: '#E8EFEA',
+            sandBorder: '#E5DDD0'
+          },
+          fontFamily: {
+            serif: ['"Fraunces"', '"Noto Sans SC"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans SC"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(35, 31, 30, 0.08)',
+            card: '0 4px 20px -4px rgba(35, 31, 30, 0.05)',
+            drawer: '-12px 0 40px -12px rgba(35, 31, 30, 0.18)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base typography & smooth visual system */
+    body {
+      background-color: #FAF7F2;
+      color: #231F1E;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans SC', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Fraunces', 'Noto Sans SC', Georgia, serif;
+    }
+
+    /* Subtle tactile botánica dot grain */
+    .botanica-grid {
+      background-image: radial-gradient(#D9CEBE 0.85px, transparent 0.85px);
+      background-size: 22px 22px;
+    }
+
+    /* Scroll reveal transition */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Spring-like drawer & modal transitions */
+    .drawer-panel {
+      transition: transform 0.38s cubic-bezier(0.22, 1.08, 0.36, 1);
+    }
+    .drawer-closed {
+      transform: translateX(100%);
+    }
+    .drawer-open {
+      transform: translateX(0);
+    }
+
+    /* Hide scrollbar on horizontal strip while keeping touch scroll smooth */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom DuitNow QR stylized matrix */
+    .duitnow-qr-pattern {
+      background-color: #FFFDF9;
+      background-image:
+        linear-gradient(45deg, #231F1E 25%, transparent 25%),
+        linear-gradient(-45deg, #231F1E 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #231F1E 75%),
+        linear-gradient(-45deg, transparent 75%, #231F1E 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+  </style>
+</head>
+<body class="bg-oat text-espresso antialiased selection:bg-terracotta/20 selection:text-espresso">
+
+  <!-- Top Toast Notification Banner -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed top-20 left-1/2 -translate-x-1/2 z-[80] pointer-events-none opacity-0 -translate-y-2 transition-all duration-300 bg-espresso text-oat text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 max-w-[92vw]"
+  >
+    <span class="w-2 h-2 rounded-full bg-terracotta shrink-0"></span>
+    <span id="toastMessage">Copied to clipboard</span>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-oat/90 backdrop-blur-md border-b border-sandBorder/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex items-center gap-2.5 group min-w-0">
+        <div class="w-9 h-9 rounded-full bg-terracotta text-oat flex items-center justify-center font-editorial font-semibold text-base shadow-sm group-hover:scale-105 transition-transform shrink-0">
+          A
+        </div>
+        <div class="truncate">
+          <span class="font-editorial font-semibold text-sm sm:text-base tracking-tight text-espresso block leading-none truncate">
+            The AnnEdible
+          </span>
+          <span class="text-[11px] text-espressoMuted block mt-0.5 truncate" data-i18n="brandSub">
+            Sulaman Square · KK
+          </span>
+        </div>
+      </a>
+
+      <!-- Center Navigation Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-espressoMuted">
+        <a href="#menu-section" class="hover:text-espresso transition-colors" data-i18n="navMenu">Menu & Cakes</a>
+        <a href="#custom-cake-section" class="hover:text-espresso transition-colors" data-i18n="navCustom">Custom Cake</a>
+        <a href="#classes-section" class="hover:text-espresso transition-colors" data-i18n="navClasses">Classes & Events</a>
+        <a href="#footer-location" class="hover:text-espresso transition-colors" data-i18n="navLocation">Location</a>
+      </nav>
+
+      <!-- Right Controls: Bilingual Switcher + Order Bag Trigger -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Bilingual Toggle (EN / 中文) -->
+        <div
+          class="inline-flex items-center rounded-full bg-oatWarm border border-sandBorder p-0.5 text-xs font-semibold"
+          role="group"
+          aria-label="Language Switcher"
+        >
+          <button
+            type="button"
+            id="langEnBtn"
+            onclick="setLanguage('en')"
+            class="px-2.5 py-1.5 rounded-full transition-all bg-espresso text-oat"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            id="langZhBtn"
+            onclick="setLanguage('zh')"
+            class="px-2.5 py-1.5 rounded-full transition-all text-espressoMuted hover:text-espresso"
+          >
+            中文
+          </button>
+        </div>
+
+        <!-- Order Bag Button -->
+        <button
+          type="button"
+          id="openBagBtn"
+          onclick="openBagDrawer()"
+          class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracottaDark text-oat text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full shadow-sm transition-all active:scale-95"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span data-i18n="orderBag">Bag</span>
+          <span
+            id="bagCountBadge"
+            class="bg-oat text-espresso text-[11px] font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden botanica-grid border-b border-sandBorder/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left Copy Column -->
+          <div class="lg:col-span-6 space-y-5">
+            <!-- Muslim-Friendly / Halal Ingredients Trust Badge -->
+            <div class="inline-flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 bg-sageLight text-sage border border-sage/25 text-xs font-semibold px-3 py-1.5 rounded-full">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span data-i18n="halalBadge">Muslim-Friendly · Halal Ingredients</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 bg-oatWarm text-espressoMuted border border-sandBorder text-xs font-medium px-3 py-1.5 rounded-full" data-i18n="noDmNote">
+                WhatsApp Orders Only · 9am–9pm
+              </span>
+            </div>
+
+            <h1 class="font-editorial text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-tight text-espresso leading-[1.12]" data-i18n="heroTitle">
+              Sunlit cakes, warm pastries &amp; calm café moments in Sulaman.
+            </h1>
+
+            <p class="text-sm sm:text-base text-espressoMuted leading-relaxed max-w-xl" data-i18n="heroSubtitle">
+              Baked daily at Wisma D, Sulaman Square, Kota Kinabalu. From balanced-sweet celebration cakes and rich brownies to comforting local café plates—structured for effortless WhatsApp order tickets.
+            </p>
+
+            <!-- Primary CTAs -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <a
+                href="#menu-section"
+                class="inline-flex items-center justify-center gap-2 bg-terracotta hover:bg-terracottaDark text-oat font-semibold text-sm px-6 py-3.5 rounded-full shadow-soft transition-all active:scale-[0.99]"
+              >
+                <span data-i18n="ctaExplore">Explore Menu &amp; Cakes</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a
+                href="#custom-cake-section"
+                class="inline-flex items-center justify-center gap-2 bg-oatCard hover:bg-oatWarm text-espresso border border-sandBorder font-semibold text-sm px-6 py-3.5 rounded-full transition-all"
+              >
+                <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                </svg>
+                <span data-i18n="ctaCustom">Custom Cake Builder</span>
+              </a>
+            </div>
+
+            <!-- Subtle Neighborhood & Hours Strip -->
+            <div class="pt-3 border-t border-sandBorder/80 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-espressoMuted">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-sage"></span>
+                <strong class="text-espresso font-semibold" data-i18n="hoursLabel">Daily, 9:00 AM – 9:00 PM</strong>
+              </span>
+              <span data-i18n="addressShort">Wisma D, Sulaman Square, KK</span>
+              <a
+                href="https://wa.me/60166316314"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-terracotta hover:underline font-medium"
+              >
+                WhatsApp: +60 16-631 6314
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Visual Column: Unobstructed Artisanal Cake/Pastry Photo + Signature Studio Badge -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden border border-sandBorder shadow-soft bg-oatCard aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3]">
+              <img
+                src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85"
+                alt="Artisanal celebration cake and patisserie crafted at The AnnEdible Cakery"
+                onerror="this.onerror=null;this.src='https://placehold.co/900x675/F2ECE1/231F1E?text=The+AnnEdible+Cakery';"
+                class="w-full h-full object-cover object-center"
+              />
+              <!-- Unobtrusive Signature Studio Badge -->
+              <div class="absolute bottom-3.5 left-3.5 bg-oatCard/95 backdrop-blur-sm border border-sandBorder text-espresso text-xs font-medium px-3.5 py-1.5 rounded-full shadow-sm">
+                <span class="font-editorial italic" data-i18n="studioBadge">Sulaman Square · Est. KK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Menu & Fresh Picks Section -->
+    <section id="menu-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 reveal-on-scroll">
+      <!-- Whitebird-Inspired "Fresh Picks · Ready Tomorrow" Horizontal Highlight Strip -->
+      <div class="mb-9 bg-oatCard border border-sandBorder rounded-3xl p-4 sm:p-6 shadow-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sageLight text-sage shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+            <div>
+              <h2 class="font-editorial text-lg sm:text-xl font-semibold text-espresso leading-tight" data-i18n="freshPicksTitle">
+                Fresh Picks · Ready Tomorrow
+              </h2>
+              <p class="text-xs text-espressoMuted" data-i18n="freshPicksDesc">
+                Limited extra bakes &amp; crowd favorites prepped for next-day pickup at Wisma D.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onclick="selectCategory('fresh')"
+            class="self-start sm:self-auto text-xs font-semibold text-terracotta hover:text-terracottaDark inline-flex items-center gap-1"
+          >
+            <span data-i18n="viewAllFresh">Filter Tomorrow Picks</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+
+        <div id="freshPicksStrip" class="flex gap-3.5 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Menu Header + Category Filter Tabs -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-terracotta" data-i18n="menuEyebrow">
+            Daily Patisserie &amp; Preorder
+          </span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso mt-1" data-i18n="menuHeading">
+            Cakes, Bakes &amp; Café Kitchen
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-espressoMuted max-w-md" data-i18n="menuSub">
+          Select a size or variant on any item, add to your Order Bag, and generate a structured WhatsApp ticket in seconds.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div
+        id="categoryTabs"
+        role="tablist"
+        aria-label="Menu Categories"
+        class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6 border-b border-sandBorder"
+      >
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Menu Items Grid -->
+      <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Custom Cake Quote Builder Section -->
+    <section id="custom-cake-section" class="bg-oatWarm/70 border-y border-sandBorder py-12 sm:py-16 reveal-on-scroll">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Intro -->
+          <div class="lg:col-span-5 space-y-4">
+            <span class="inline-block bg-oatCard border border-sandBorder text-terracotta text-xs font-semibold px-3 py-1 rounded-full" data-i18n="customBadge">
+              Zero Back-and-Forth DMs
+            </span>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso leading-tight" data-i18n="customTitle">
+              Custom Cake Quote Builder
+            </h2>
+            <p class="text-sm text-espressoMuted leading-relaxed" data-i18n="customDesc">
+              Planning a birthday, hantaran, or intimate celebration in Kota Kinabalu? Configure your size, flavor, buttercream style, and date to see a live price guide and send a complete brief straight to WhatsApp.
+            </p>
+            <div class="bg-oatCard border border-sandBorder rounded-2xl p-4 space-y-2 text-xs text-espressoMuted">
+              <div class="font-semibold text-espresso flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-sage shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span data-i18n="customRuleTitle">Lead-Time &amp; Halal Note</span>
+              </div>
+              <p data-i18n="customRuleBody">
+                Custom cakes require at least 3 days advance notice. All sponges, creams, and toppings use Muslim-friendly / halal-sourced ingredients.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Interactive Builder Form -->
+          <div class="lg:col-span-7 bg-oatCard border border-sandBorder rounded-3xl p-5 sm:p-7 shadow-card">
+            <form id="customCakeForm" onsubmit="submitCustomCakeQuote(event)" class="space-y-5">
+              <!-- Tier / Size -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-espressoMuted mb-2" data-i18n="lblTier">
+                  1. Tier / Size
+                </label>
+                <div class="grid grid-cols-3 gap-2.5" id="tierSelector">
+                  <button type="button" data-tier="6&quot;" data-base="115" onclick="selectCustomTier(this)" class="custom-tier-btn py-2.5 px-3 rounded-2xl border text-xs sm:text-sm font-semibold transition-all bg-espresso text-oat border-espresso">
+                    6" Cake
+                  </button>
+                  <button type="button" data-tier="8&quot;" data-base="165" onclick="selectCustomTier(this)" class="custom-tier-btn py-2.5 px-3 rounded-2xl border text-xs sm:text-sm font-semibold transition-all bg-oat text-espresso border-sandBorder hover:border-espresso/40">
+                    8" Cake
+                  </button>
+                  <button type="button" data-tier="2-Tier" data-base="290" onclick="selectCustomTier(this)" class="custom-tier-btn py-2.5 px-3 rounded-2xl border text-xs sm:text-sm font-semibold transition-all bg-oat text-espresso border-sandBorder hover:border-espresso/40">
+                    2-Tier
+                  </button>
+                </div>
+              </div>
+
+              <!-- Base Flavor & Design Style -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="customFlavor" class="block text-xs font-bold uppercase tracking-wider text-espressoMuted mb-2" data-i18n="lblFlavor">
+                    2. Base Flavor
+                  </label>
+                  <select
+                    id="customFlavor"
+                    onchange="updateCustomQuoteEstimate()"
+                    class="w-full rounded-xl bg-oat border border-sandBorder px-3.5 py-2.5 text-sm font-medium text-espresso focus:outline-none focus:border-terracotta"
+                  >
+                    <option value="Belgian Chocolate" data-add="10" data-i18n="flavorChoc">Belgian Chocolate (+RM10)</option>
+                    <option value="Pandan Gula Melaka" data-add="8" data-i18n="flavorPandan">Pandan Gula Melaka (+RM8)</option>
+                    <option value="Strawberry Shortcake" data-add="12" data-i18n="flavorBerry">Strawberry Shortcake (+RM12)</option>
+                    <option value="Earl Grey Lavender" data-add="10" data-i18n="flavorEarl">Earl Grey Lavender (+RM10)</option>
+                    <option value="Pistachio Rose" data-add="18" data-i18n="flavorPistachio">Pistachio Rose (+RM18)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="customStyle" class="block text-xs font-bold uppercase tracking-wider text-espressoMuted mb-2" data-i18n="lblStyle">
+                    3. Design Style
+                  </label>
+                  <select
+                    id="customStyle"
+                    onchange="updateCustomQuoteEstimate()"
+                    class="w-full rounded-xl bg-oat border border-sandBorder px-3.5 py-2.5 text-sm font-medium text-espresso focus:outline-none focus:border-terracotta"
+                  >
+                    <option value="Minimalist Korean Buttercream" data-add="0" data-i18n="styleMinimal">Minimalist Korean Buttercream</option>
+                    <option value="Fresh Floral" data-add="25" data-i18n="styleFloral">Fresh Floral (+RM25)</option>
+                    <option value="Custom Fondant / Theme" data-add="45" data-i18n="styleFondant">Custom Fondant / Theme (+RM45)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Event Date (Min 3 days lead time) & Topper/Inscription -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="customEventDate" class="block text-xs font-bold uppercase tracking-wider text-espressoMuted mb-2" data-i18n="lblEventDate">
+                    4. Event Date (Min. 3 Days Notice)
+                  </label>
+                  <input
+                    type="date"
+                    id="customEventDate"
+                    required
+                    class="w-full rounded-xl bg-oat border border-sandBorder px-3.5 py-2.5 text-sm font-medium text-espresso focus:outline-none focus:border-terracotta"
+                  />
+                  <p id="customDateHint" class="text-[11px] text-espressoMuted mt-1" data-i18n="min3DayHint">
+                    Earliest available date automatically set to +3 days.
+                  </p>
+                </div>
+
+                <div>
+                  <label for="customInscription" class="block text-xs font-bold uppercase tracking-wider text-espressoMuted mb-2" data-i18n="lblInscription">
+                    5. Cake Topper / Inscription
+                  </label>
+                  <input
+                    type="text"
+                    id="customInscription"
+                    maxlength="80"
+                    placeholder="e.g. Happy 21st Amina · Acrylic topper"
+                    data-i18n-placeholder="inscriptionPlaceholder"
+                    class="w-full rounded-xl bg-oat border border-sandBorder px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-terracotta"
+                  />
+                </div>
+              </div>
+
+              <!-- Estimated Price Range Box -->
+              <div class="bg-oatWarm rounded-2xl p-4 border border-sandBorder flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="text-xs font-semibold text-espressoMuted block" data-i18n="estRangeLabel">
+                    Estimated Price Range
+                  </span>
+                  <span id="customPriceRange" class="font-editorial text-xl sm:text-2xl font-semibold text-terracotta">
+                    RM 125 – RM 145
+                  </span>
+                </div>
+                <span class="text-[11px] text-espressoMuted sm:text-right max-w-xs" data-i18n="estRangeNote">
+                  Final quote confirmed on WhatsApp based on intricate details or custom toppers.
+                </span>
+              </div>
+
+              <!-- Submit to WhatsApp -->
+              <button
+                type="submit"
+                class="w-full inline-flex items-center justify-center gap-2 bg-espresso hover:bg-espresso/90 text-oat font-semibold text-sm py-3.5 px-5 rounded-full transition-all active:scale-[0.99]"
+              >
+                <span data-i18n="sendCustomWa">Send Custom Cake Quote to WhatsApp</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hands-On Baking Class & Private Event Booking Card -->
+    <section id="classes-section" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 reveal-on-scroll">
+      <div class="bg-oatCard border border-sandBorder rounded-3xl p-6 sm:p-9 shadow-soft">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-3">
+            <span class="inline-flex items-center gap-1.5 bg-sageLight text-sage text-xs font-semibold px-3 py-1 rounded-full" data-i18n="classBadge">
+              Workshops &amp; Dessert Tables
+            </span>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-semibold text-espresso leading-tight" data-i18n="classTitle">
+              Baking Classes &amp; Private Events
+            </h2>
+            <p class="text-sm text-espressoMuted leading-relaxed" data-i18n="classDesc">
+              Learn pastry fundamentals in our Sulaman Square studio or book a curated dessert table for weddings, birthdays, and corporate gatherings in KK.
+            </p>
+          </div>
+
+          <form id="classBookingForm" onsubmit="submitClassBooking(event)" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="sm:col-span-3 sm:grid sm:grid-cols-3 gap-4 space-y-4 sm:space-y-0">
+              <div>
+                <label for="sessionType" class="block text-xs font-bold uppercase tracking-wider text-espressoMuted mb-1.5" data-i18n="lblSession">
+                  Session Type
+                </label>
+                <select
+                  id="sessionType"
+                  class="w-full rounded-xl bg-oat border border-sandBorder px-3.5 py-2.5 text-sm font-medium text-espresso focus:outline-none focus:border-terracotta"
+                >
+                  <option value="Weekend Pastry & Cake Class" data-i18n="sessWeekend">Weekend Pastry &amp; Cake Class</option>
+                  <option value="Kids/Teens Baking Workshop" data-i18n="sessKids">Kids/Teens Baking Workshop</option>
+                  <option value="Private Event / Dessert Table" data-i18n="sessEvent">Private Event / Dessert Table</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="sessionDate" class="block text-xs font-bold uppercase tracking-wider text-espressoMuted mb-1.5" data-i18n="lblPrefDate">
+                  Preferred Date
+                </label>
+                <input
+                  type="date"
+                  id="sessionDate"
+                  required
+                  class="w-full rounded-xl bg-oat border border-sandBorder px-3.5 py-2.5 text-sm font-medium text-espresso focus:outline-none focus:border-terracotta"
+                />
+              </div>
+
+              <div>
+                <label for="sessionPax" class="block text-xs font-bold uppercase tracking-wider text-espressoMuted mb-1.5" data-i18n="lblPax">
+                  Pax / Guests
+                </label>
+                <input
+                  type="number"
+                  id="sessionPax"
+                  min="1"
+                  max="120"
+                  value="2"
+                  required
+                  class="w-full rounded-xl bg-oat border border-sandBorder px-3.5 py-2.5 text-sm font-medium text-espresso focus:outline-none focus:border-terracotta"
+                />
+              </div>
+            </div>
+
+            <div class="sm:col-span-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <input
+                type="text"
+                id="sessionNote"
+                placeholder="Your name or notes (optional)"
+                data-i18n-placeholder="sessionNotePlaceholder"
+                class="flex-1 rounded-xl bg-oat border border-sandBorder px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-terracotta"
+              />
+              <button
+                type="submit"
+                class="bg-terracotta hover:bg-terracottaDark text-oat font-semibold text-sm px-6 py-2.5 rounded-full transition-all active:scale-[0.99] shrink-0"
+                data-i18n="btnEnquireWa"
+              >
+                Enquire on WhatsApp
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer & Location -->
+  <footer id="footer-location" class="bg-espresso text-oat pt-12 pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-oat/15">
+        <div class="md:col-span-5 space-y-3">
+          <h3 class="font-editorial text-2xl font-semibold">The AnnEdible Cakery</h3>
+          <p class="text-sm text-oat/80 leading-relaxed" data-i18n="footerDesc">
+            Artisanal cakery &amp; café in Sulaman Square, Kota Kinabalu. Muslim-friendly ingredients, calm dine-in seating, and structured WhatsApp ordering.
+          </p>
+          <div class="inline-flex items-center gap-2 bg-oat/10 text-oat text-xs font-medium px-3 py-1.5 rounded-full">
+            <span>🚫 NO DM/CALL · 📱 WhatsApp</span>
+          </div>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5 text-sm">
+          <div class="text-xs uppercase tracking-wider text-oat/60 font-semibold" data-i18n="visitUs">Visit Us</div>
+          <p class="text-oat/90 leading-relaxed">
+            Wisma D, Sulaman Square,<br />
+            88450 Kota Kinabalu, Sabah, Malaysia
+          </p>
+          <p class="text-oat/80 text-xs" data-i18n="dailyHoursFull">
+            Hours: Daily, 9:00 AM – 9:00 PM
+          </p>
+          <div class="pt-1">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Wisma+D+Sulaman+Square+88450+Kota+Kinabalu+Sabah"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs font-semibold bg-terracotta hover:bg-terracottaDark text-oat px-4 py-2 rounded-full transition-colors"
+            >
+              <span data-i18n="getDirections">Google Maps Directions</span>
+              <span>&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5 text-sm">
+          <div class="text-xs uppercase tracking-wider text-oat/60 font-semibold" data-i18n="connectTitle">Connect</div>
+          <ul class="space-y-2 text-oat/90">
+            <li>
+              <a
+                href="https://wa.me/60166316314"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-terracotta transition-colors"
+              >
+                WhatsApp: +60 16-631 6314
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/theannedible/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-terracotta transition-colors"
+              >
+                Instagram: @theannedible
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-oat/65">
+        <span>&copy; <span id="currentYear">2026</span> The AnnEdible Cakery. All rights reserved.</span>
+        <span class="font-medium text-oat/90">Interactive Web Demo crafted by @_HSTUDIO24</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop for Order Bag Drawer -->
+  <div
+    id="bagBackdrop"
+    onclick="closeBagDrawer()"
+    class="fixed inset-0 bg-espresso/45 backdrop-blur-[2px] z-50 hidden transition-opacity"
+  ></div>
+
+  <!-- Slide-Over Order Bag & Checkout Drawer -->
+  <aside
+    id="orderBagDrawer"
+    aria-label="Order Bag"
+    class="fixed top-0 right-0 h-full w-full max-w-lg bg-oatCard z-[60] shadow-drawer border-l border-sandBorder flex flex-col drawer-panel drawer-closed"
+  >
+    <!-- Drawer Header -->
+    <div class="px-5 py-4 border-b border-sandBorder flex items-center justify-between bg-oat">
+      <div>
+        <h2 class="font-editorial text-xl font-semibold text-espresso" data-i18n="bagDrawerTitle">
+          Your Order Bag
+        </h2>
+        <p class="text-xs text-espressoMuted" data-i18n="bagDrawerSub">
+          Wisma D, Sulaman Square · 9:00 AM – 9:00 PM
+        </p>
+      </div>
+      <button
+        type="button"
+        onclick="closeBagDrawer()"
+        aria-label="Close Order Bag"
+        class="w-9 h-9 rounded-full bg-oatWarm hover:bg-sandBorder text-espresso flex items-center justify-center transition-colors"
+      >
+        &times;
+      </button>
+    </div>
+
+    <!-- Drawer Scrollable Body -->
+    <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+      <!-- Bag Items Container -->
+      <div id="bagItemsList" class="space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Empty Bag State -->
+      <div id="bagEmptyState" class="text-center py-8 bg-oat rounded-2xl border border-sandBorder p-5">
+        <p class="font-editorial text-lg text-espresso mb-1" data-i18n="emptyBagTitle">Your bag is currently empty</p>
+        <p class="text-xs text-espressoMuted mb-4" data-i18n="emptyBagDesc">
+          Add celebration cakes, brownies, pastries, or café drinks to build your order ticket.
+        </p>
+        <button
+          type="button"
+          onclick="closeBagDrawer()"
+          class="text-xs font-semibold bg-terracotta text-oat px-4 py-2 rounded-full"
+          data-i18n="browseMenuBtn"
+        >
+          Browse Menu
+        </button>
+      </div>
+
+      <!-- Checkout & Fulfillment Configuration (Shown when items exist) -->
+      <div id="checkoutSection" class="hidden space-y-5 pt-2 border-t border-sandBorder">
+        <!-- Cake Inscription / Candle Notes -->
+        <div>
+          <label for="orderNotes" class="block text-xs font-bold uppercase tracking-wider text-espressoMuted mb-1.5" data-i18n="lblOrderNotes">
+            Cake Inscription / Candle / Special Notes
+          </label>
+          <input
+            type="text"
+            id="orderNotes"
+            maxlength="120"
+            placeholder="e.g. 'Happy Birthday Kak Ani', 1 number candle '5'"
+            data-i18n-placeholder="orderNotesPlaceholder"
+            class="w-full rounded-xl bg-oat border border-sandBorder px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-terracotta"
+          />
+        </div>
+
+        <!-- Customer Details -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="customerName" class="block text-xs font-bold uppercase tracking-wider text-espressoMuted mb-1.5" data-i18n="lblCustName">
+              Your Name *
+            </label>
+            <input
+              type="text"
+              id="customerName"
+              required
+              placeholder="e.g. Nurul Aisyah"
+              data-i18n-placeholder="custNamePlaceholder"
+              class="w-full rounded-xl bg-oat border border-sandBorder px-3.5 py-2 text-sm text-espresso focus:outline-none focus:border-terracotta"
+            />
+          </div>
+          <div>
+            <label for="customerPhone" class="block text-xs font-bold uppercase tracking-wider text-espressoMuted mb-1.5" data-i18n="lblCustPhone">
+              WhatsApp Number *
+            </label>
+            <input
+              type="tel"
+              id="customerPhone"
+              required
+              placeholder="e.g. +60 12-345 6789"
+              data-i18n-placeholder="custPhonePlaceholder"
+              class="w-full rounded-xl bg-oat border border-sandBorder px-3.5 py-2 text-sm text-espresso focus:outline-none focus:border-terracotta"
+            />
+          </div>
+        </div>
+
+        <!-- Fulfillment Method Toggle -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-espressoMuted mb-2" data-i18n="lblFulfillment">
+            Fulfillment Method
+          </span>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              id="fulfillPickupBtn"
+              onclick="setFulfillmentMethod('pickup')"
+              class="p-3 rounded-2xl border text-left transition-all bg-espresso text-oat border-espresso"
+            >
+              <span class="block text-xs font-bold" data-i18n="pickupTitle">Self-Pickup</span>
+              <span class="block text-[11px] opacity-80" data-i18n="pickupSub">Wisma D, Sulaman Square</span>
+            </button>
+
+            <button
+              type="button"
+              id="fulfillDeliveryBtn"
+              onclick="setFulfillmentMethod('delivery')"
+              class="p-3 rounded-2xl border text-left transition-all bg-oat text-espressoMuted border-sandBorder"
+            >
+              <span class="flex items-center justify-between gap-1 text-xs font-bold">
+                <span data-i18n="deliveryTitle">Rider Delivery</span>
+                <span id="deliveryStatusBadge" class="text-[10px] px-1.5 py-0.5 rounded-full bg-sandBorder text-espressoMuted">
+                  Coming Soon
+                </span>
+              </span>
+              <span id="deliverySubText" class="block text-[11px] opacity-80 mt-0.5" data-i18n="deliveryDisabledSub">
+                GrabExpress / Lalamove
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Payment Method Selector -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-espressoMuted mb-2" data-i18n="lblPaymentMethod">
+            Payment Method
+          </span>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              id="payDuitNowBtn"
+              onclick="setPaymentMethod('duitnow')"
+              class="p-3 rounded-2xl border text-left transition-all bg-oatWarm border-terracotta text-espresso"
+            >
+              <span class="block text-xs font-bold" data-i18n="duitNowLabel">DuitNow QR / Transfer</span>
+              <span class="block text-[11px] text-espressoMuted" data-i18n="duitNowSub">Slip upload required</span>
+            </button>
+
+            <button
+              type="button"
+              id="payCounterBtn"
+              onclick="setPaymentMethod('counter')"
+              class="p-3 rounded-2xl border text-left transition-all bg-oat border-sandBorder text-espressoMuted"
+            >
+              <span class="block text-xs font-bold" data-i18n="payCounterLabel">Pay at Counter</span>
+              <span class="block text-[11px] opacity-75" data-i18n="payCounterSub">Pickup only</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Deposit vs Full Payment Toggle (Shown when DuitNow & Pickup) -->
+        <div id="depositModeContainer" class="bg-oat rounded-2xl p-3.5 border border-sandBorder space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-espresso" data-i18n="lblPaymentPlan">Payment Plan</span>
+            <span id="paymentPlanLockNote" class="text-[11px] text-terracotta font-medium hidden" data-i18n="deliveryFullLock">
+              100% Full Payment required for Delivery
+            </span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              id="planDepositBtn"
+              onclick="setPaymentPlan('deposit')"
+              class="py-2 px-3 rounded-xl text-xs font-semibold border transition-all bg-oatCard border-sandBorder text-espresso"
+            >
+              50% Deposit
+            </button>
+            <button
+              type="button"
+              id="planFullBtn"
+              onclick="setPaymentPlan('full')"
+              class="py-2 px-3 rounded-xl text-xs font-semibold border transition-all bg-terracotta border-terracotta text-oat"
+            >
+              100% Full Payment
+            </button>
+          </div>
+        </div>
+
+        <!-- DuitNow QR Card & Slip Upload (Shown when DuitNow selected) -->
+        <div id="duitNowPanel" class="bg-oatWarm/80 border border-sandBorder rounded-2xl p-4 space-y-4">
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <!-- Styled DuitNow QR Preview -->
+            <div class="w-32 h-32 rounded-2xl bg-oatCard border-2 border-espresso/15 p-2.5 flex flex-col items-center justify-between shrink-0 shadow-sm">
+              <span class="text-[10px] font-bold tracking-wider uppercase text-terracotta">DuitNow QR</span>
+              <div class="w-16 h-16 rounded-lg duitnow-qr-pattern border border-espresso/20"></div>
+              <span class="text-[9px] font-semibold text-espressoMuted">ANNEDIBLE KK</span>
+            </div>
+
+            <!-- Bank / Account Info + Copy Button -->
+            <div class="flex-1 space-y-2 text-center sm:text-left w-full">
+              <div class="text-xs font-bold text-espresso" data-i18n="accHolderTitle">
+                The AnnEdible Cakery (Maybank / DuitNow)
+              </div>
+              <div class="flex items-center justify-center sm:justify-start gap-2 bg-oatCard border border-sandBorder rounded-xl px-3 py-2">
+                <span id="bankAccountNumber" class="font-mono text-xs sm:text-sm font-bold text-espresso select-all">
+                  5101 2345 6789
+                </span>
+                <button
+                  type="button"
+                  onclick="copyAccountNumber()"
+                  class="ml-auto text-xs font-semibold text-terracotta hover:text-terracottaDark px-2 py-1 rounded-lg bg-oatWarm transition-colors"
+                  data-i18n="copyAccBtn"
+                >
+                  Copy
+                </button>
+              </div>
+              <p class="text-[11px] text-espressoMuted" data-i18n="slipInstruct">
+                Upload your transfer slip screenshot below to unlock e-receipt generation.
+              </p>
+            </div>
+          </div>
+
+          <!-- Slip Upload Input + Live Preview -->
+          <div>
+            <label for="paymentSlipInput" class="block text-xs font-semibold text-espresso mb-1.5" data-i18n="lblUploadSlip">
+              Upload Payment Slip Screenshot *
+            </label>
+            <input
+              type="file"
+              id="paymentSlipInput"
+              accept="image/*"
+              onchange="handleSlipUpload(event)"
+              class="block w-full text-xs text-espressoMuted file:mr-3 file:py-2 file:px-3.5 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-espresso file:text-oat hover:file:bg-espresso/90 cursor-pointer"
+            />
+            <div id="slipPreviewWrapper" class="hidden mt-3 flex items-center gap-3 bg-oatCard border border-sandBorder rounded-xl p-2.5">
+              <img id="slipPreviewImg" src="" alt="Uploaded Payment Slip Preview" class="w-14 h-14 rounded-lg object-cover border border-sandBorder shrink-0" />
+              <div class="min-w-0 flex-1">
+                <p id="slipFileName" class="text-xs font-semibold text-espresso truncate">slip.png</p>
+                <p class="text-[11px] text-sage font-medium" data-i18n="slipVerifiedReady">Slip attached · Ready for receipt</p>
+              </div>
+              <button
+                type="button"
+                onclick="clearPaymentSlip()"
+                class="text-xs text-terracotta hover:underline font-semibold"
+                data-i18n="removeSlip"
+              >
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Totals Box -->
+        <div class="bg-oat rounded-2xl p-4 border border-sandBorder space-y-2 text-sm">
+          <div class="flex justify-between text-espressoMuted">
+            <span data-i18n="subtotalLabel">Subtotal</span>
+            <span id="bagSubtotalText" class="font-semibold text-espresso">RM 0.00</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-espresso pt-1 border-t border-sandBorder/70">
+            <span data-i18n="payNowLabel">Pay Now</span>
+            <span id="payNowAmountText" class="text-terracotta">RM 0.00</span>
+          </div>
+          <div class="flex justify-between text-xs text-espressoMuted">
+            <span data-i18n="balanceDueLabel">Balance Due</span>
+            <span id="balanceDueAmountText" class="font-semibold text-espresso">RM 0.00</span>
+          </div>
+        </div>
+
+        <!-- Generate Official E-Receipt Button -->
+        <div class="space-y-2.5">
+          <button
+            type="button"
+            id="generateReceiptBtn"
+            onclick="generateOfficialReceipt()"
+            class="w-full py-3.5 px-5 rounded-full font-semibold text-sm transition-all flex items-center justify-center gap-2 bg-terracotta hover:bg-terracottaDark text-oat shadow-soft disabled:opacity-45 disabled:cursor-not-allowed"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span data-i18n="genReceiptBtn">Generate Official E-Receipt</span>
+          </button>
+
+          <!-- Reassurance Note Directly Beneath Button -->
+          <p class="text-center text-xs text-espressoMuted">
+            <span data-i18n="anyQuestionsNote">Any questions?</span>
+            <a
+              href="https://wa.me/60166316314"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-terracotta font-semibold hover:underline ml-1"
+              data-i18n="contactUsWaLink"
+            >
+              Contact us on WhatsApp
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Official E-Receipt Modal -->
+  <div
+    id="receiptModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="receiptModalTitle"
+    class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-espresso/60 backdrop-blur-xs overflow-y-auto"
+  >
+    <div class="bg-oatCard border border-sandBorder rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-start justify-between gap-3 border-b border-sandBorder pb-3.5">
+        <div>
+          <span class="inline-block text-[10px] font-bold uppercase tracking-wider bg-sageLight text-sage px-2.5 py-0.5 rounded-full mb-1" data-i18n="officialReceiptTag">
+            Official E-Receipt
+          </span>
+          <h3 id="receiptModalTitle" class="font-editorial text-xl font-semibold text-espresso">
+            The AnnEdible Cakery
+          </h3>
+          <p class="text-[11px] text-espressoMuted">Wisma D, Sulaman Square, 88450 Kota Kinabalu</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeReceiptModal()"
+          aria-label="Close Receipt"
+          class="w-8 h-8 rounded-full bg-oatWarm hover:bg-sandBorder text-espresso flex items-center justify-center text-sm"
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- Receipt Details Box -->
+      <div id="receiptContentBox" class="bg-oat rounded-2xl p-4 border border-sandBorder space-y-3 text-xs">
+        <div class="flex justify-between items-center">
+          <span class="text-espressoMuted" data-i18n="rcptTxnId">Transaction ID</span>
+          <span id="rcptIdVal" class="font-mono font-bold text-espresso">ANN-20261209-0000</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-espressoMuted" data-i18n="rcptTimestamp">Timestamp</span>
+          <span id="rcptTimeVal" class="font-medium text-espresso">-</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-espressoMuted" data-i18n="rcptCustomer">Customer</span>
+          <span id="rcptCustVal" class="font-semibold text-espresso">-</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-espressoMuted" data-i18n="rcptFulfill">Fulfillment &amp; Payment</span>
+          <span id="rcptFulfillVal" class="font-medium text-espresso">-</span>
+        </div>
+
+        <!-- Itemized Lines -->
+        <div class="border-t border-sandBorder pt-2.5 space-y-1.5" id="rcptItemsList"></div>
+
+        <!-- Note if present -->
+        <div id="rcptNoteRow" class="hidden border-t border-sandBorder pt-2 text-[11px] text-espressoMuted">
+          <strong class="text-espresso" data-i18n="rcptNoteLabel">Notes:</strong> <span id="rcptNoteVal"></span>
+        </div>
+
+        <!-- Paid Now & Balance Due -->
+        <div class="border-t border-sandBorder pt-2.5 space-y-1">
+          <div class="flex justify-between text-sm font-bold text-espresso">
+            <span data-i18n="paidNowLabel">Paid Now</span>
+            <span id="rcptPaidNowVal" class="text-terracotta">RM 0.00</span>
+          </div>
+          <div class="flex justify-between text-xs text-espressoMuted">
+            <span data-i18n="balanceDueLabel">Balance Due</span>
+            <span id="rcptBalanceVal" class="font-semibold text-espresso">RM 0.00</span>
+          </div>
+        </div>
+
+        <!-- Payment Slip Thumbnail -->
+        <div id="rcptSlipThumbBox" class="hidden border-t border-sandBorder pt-2.5 flex items-center gap-3">
+          <img id="rcptSlipThumbImg" src="" alt="Payment Slip Thumbnail" class="w-12 h-12 rounded-lg object-cover border border-sandBorder shrink-0" />
+          <div class="text-[11px] text-espressoMuted">
+            <span class="font-semibold text-espresso block" data-i18n="rcptSlipAttached">Payment Slip Attached</span>
+            <span data-i18n="rcptVerifyNote">Include this receipt &amp; slip on WhatsApp</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Receipt Action Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button
+          type="button"
+          onclick="saveReceiptAsPng()"
+          class="py-2.5 px-4 rounded-full border border-sandBorder bg-oatWarm hover:bg-sandBorder text-espresso text-xs font-semibold transition-colors"
+          data-i18n="saveReceiptBtn"
+        >
+          Save Receipt (PNG)
+        </button>
+        <button
+          type="button"
+          onclick="shareReceipt()"
+          class="py-2.5 px-4 rounded-full border border-sandBorder bg-oatWarm hover:bg-sandBorder text-espresso text-xs font-semibold transition-colors"
+          data-i18n="shareReceiptBtn"
+        >
+          Share Receipt
+        </button>
+      </div>
+
+      <button
+        type="button"
+        onclick="sendOrderTicketToWhatsApp()"
+        class="w-full py-3.5 px-5 rounded-full bg-terracotta hover:bg-terracottaDark text-oat font-semibold text-sm shadow-soft transition-all flex items-center justify-center gap-2"
+      >
+        <span data-i18n="sendTicketWaBtn">Send Order Ticket to WhatsApp</span>
+        <span>&rarr;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Application JavaScript -->
+  <script>
+    // =========================================================================
+    // 1. TOP-LEVEL CONFIGURATION & STATE
+    // =========================================================================
+    const DELIVERY_ENABLED = false; // Set to true to unlock GrabExpress / Lalamove 100% full-payment delivery
+    const WHATSAPP_NUMBER = '60166316314';
+
+    const I18N = {
+      en: {
+        brandSub: 'Sulaman Square · KK',
+        navMenu: 'Menu & Cakes',
+        navCustom: 'Custom Cake',
+        navClasses: 'Classes & Events',
+        navLocation: 'Location',
+        orderBag: 'Bag',
+        halalBadge: 'Muslim-Friendly · Halal Ingredients',
+        noDmNote: 'WhatsApp Orders Only · 9am–9pm',
+        heroTitle: 'Sunlit cakes, warm pastries & calm café moments in Sulaman.',
+        heroSubtitle: 'Baked daily at Wisma D, Sulaman Square, Kota Kinabalu. From balanced-sweet celebration cakes and rich brownies to comforting local café plates—structured for effortless WhatsApp order tickets.',
+        ctaExplore: 'Explore Menu & Cakes',
+        ctaCustom: 'Custom Cake Builder',
+        hoursLabel: 'Daily, 9:00 AM – 9:00 PM',
+        addressShort: 'Wisma D, Sulaman Square, KK',
+        studioBadge: 'Sulaman Square · Est. KK',
+        freshPicksTitle: 'Fresh Picks · Ready Tomorrow',
+        freshPicksDesc: 'Limited extra bakes & crowd favorites prepped for next-day pickup at Wisma D.',
+        viewAllFresh: 'Filter Tomorrow Picks',
+        menuEyebrow: 'Daily Patisserie & Preorder',
+        menuHeading: 'Cakes, Bakes & Café Kitchen',
+        menuSub: 'Select a size or variant on any item, add to your Order Bag, and generate a structured WhatsApp ticket in seconds.',
+        customBadge: 'Zero Back-and-Forth DMs',
+        customTitle: 'Custom Cake Quote Builder',
+        customDesc: 'Planning a birthday, hantaran, or intimate celebration in Kota Kinabalu? Configure your size, flavor, buttercream style, and date to see a live price guide and send a complete brief straight to WhatsApp.',
+        customRuleTitle: 'Lead-Time & Halal Note',
+        customRuleBody: 'Custom cakes require at least 3 days advance notice. All sponges, creams, and toppings use Muslim-friendly / halal-sourced ingredients.',
+        lblTier: '1. Tier / Size',
+        lblFlavor: '2. Base Flavor',
+        flavorChoc: 'Belgian Chocolate (+RM10)',
+        flavorPandan: 'Pandan Gula Melaka (+RM8)',
+        flavorBerry: 'Strawberry Shortcake (+RM12)',
+        flavorEarl: 'Earl Grey Lavender (+RM10)',
+        flavorPistachio: 'Pistachio Rose (+RM18)',
+        lblStyle: '3. Design Style',
+        styleMinimal: 'Minimalist Korean Buttercream',
+        styleFloral: 'Fresh Floral (+RM25)',
+        styleFondant: 'Custom Fondant / Theme (+RM45)',
+        lblEventDate: '4. Event Date (Min. 3 Days Notice)',
+        min3DayHint: 'Earliest available date automatically set to +3 days.',
+        lblInscription: '5. Cake Topper / Inscription',
+        inscriptionPlaceholder: "e.g. Happy 21st Amina · Acrylic topper",
+        estRangeLabel: 'Estimated Price Range',
+        estRangeNote: 'Final quote confirmed on WhatsApp based on intricate details or custom toppers.',
+        sendCustomWa: 'Send Custom Cake Quote to WhatsApp',
+        classBadge: 'Workshops & Dessert Tables',
+        classTitle: 'Baking Classes & Private Events',
+        classDesc: 'Learn pastry fundamentals in our Sulaman Square studio or book a curated dessert table for weddings, birthdays, and corporate gatherings in KK.',
+        lblSession: 'Session Type',
+        sessWeekend: 'Weekend Pastry & Cake Class',
+        sessKids: 'Kids/Teens Baking Workshop',
+        sessEvent: 'Private Event / Dessert Table',
+        lblPrefDate: 'Preferred Date',
+        lblPax: 'Pax / Guests',
+        sessionNotePlaceholder: 'Your name or notes (optional)',
+        btnEnquireWa: 'Enquire on WhatsApp',
+        footerDesc: 'Artisanal cakery & café in Sulaman Square, Kota Kinabalu. Muslim-friendly ingredients, calm dine-in seating, and structured WhatsApp ordering.',
+        visitUs: 'Visit Us',
+        dailyHoursFull: 'Hours: Daily, 9:00 AM – 9:00 PM',
+        getDirections: 'Google Maps Directions',
+        connectTitle: 'Connect',
+        bagDrawerTitle: 'Your Order Bag',
+        bagDrawerSub: 'Wisma D, Sulaman Square · 9:00 AM – 9:00 PM',
+        emptyBagTitle: 'Your bag is currently empty',
+        emptyBagDesc: 'Add celebration cakes, brownies, pastries, or café drinks to build your order ticket.',
+        browseMenuBtn: 'Browse Menu',
+        lblOrderNotes: 'Cake Inscription / Candle / Special Notes',
+        orderNotesPlaceholder: "e.g. 'Happy Birthday Kak Ani', 1 number candle '5'",
+        lblCustName: 'Your Name *',
+        custNamePlaceholder: 'e.g. Nurul Aisyah',
+        lblCustPhone: 'WhatsApp Number *',
+        custPhonePlaceholder: 'e.g. +60 12-345 6789',
+        lblFulfillment: 'Fulfillment Method',
+        pickupTitle: 'Self-Pickup',
+        pickupSub: 'Wisma D, Sulaman Square',
+        deliveryTitle: 'Rider Delivery',
+        deliveryDisabledSub: 'GrabExpress / Lalamove',
+        deliveryEnabledSub: 'GrabExpress / Lalamove Car',
+        lblPaymentMethod: 'Payment Method',
+        duitNowLabel: 'DuitNow QR / Transfer',
+        duitNowSub: 'Slip upload required',
+        payCounterLabel: 'Pay at Counter',
+        payCounterSub: 'Pickup only',
+        lblPaymentPlan: 'Payment Plan',
+        deliveryFullLock: '100% Full Payment required for Delivery',
+        accHolderTitle: 'The AnnEdible Cakery (Maybank / DuitNow)',
+        copyAccBtn: 'Copy',
+        slipInstruct: 'Upload your transfer slip screenshot below to unlock e-receipt generation.',
+        lblUploadSlip: 'Upload Payment Slip Screenshot *',
+        slipVerifiedReady: 'Slip attached · Ready for receipt',
+        removeSlip: 'Remove',
+        subtotalLabel: 'Subtotal',
+        payNowLabel: 'Pay Now',
+        balanceDueLabel: 'Balance Due',
+        genReceiptBtn: 'Generate Official E-Receipt',
+        anyQuestionsNote: 'Any questions?',
+        contactUsWaLink: 'Contact us on WhatsApp',
+        officialReceiptTag: 'Official E-Receipt',
+        rcptTxnId: 'Transaction ID',
+        rcptTimestamp: 'Timestamp',
+        rcptCustomer: 'Customer',
+        rcptFulfill: 'Fulfillment & Payment',
+        rcptNoteLabel: 'Notes:',
+        paidNowLabel: 'Paid Now',
+        rcptSlipAttached: 'Payment Slip Attached',
+        rcptVerifyNote: 'Include this receipt & slip on WhatsApp',
+        saveReceiptBtn: 'Save Receipt (PNG)',
+        shareReceiptBtn: 'Share Receipt',
+        sendTicketWaBtn: 'Send Order Ticket to WhatsApp',
+        addToBag: 'Add to Bag',
+        addedToast: 'Added to Order Bag',
+        copiedToast: 'Account number copied',
+        slipRequiredToast: 'Please upload a payment slip screenshot for DuitNow orders',
+        custRequiredToast: 'Please enter your name and WhatsApp number',
+        leadReadyTomorrow: 'Ready Tomorrow',
+        lead2Days: '2 Days Preorder',
+        lead3Days: '3 Days Preorder',
+        tagLessSweet: 'Less Sweet',
+        tagNutFree: 'Nut-Free',
+        tagSignature: 'Signature'
+      },
+      zh: {
+        brandSub: '苏拉曼广场 · 亚庇',
+        navMenu: '蛋糕与餐点',
+        navCustom: '定制蛋糕估价',
+        navClasses: '烘焙班与活动',
+        navLocation: '门店位置',
+        orderBag: '订单袋',
+        halalBadge: '清真友好 · 精选Halal食材',
+        noDmNote: '仅限 WhatsApp 下单 · 9am–9pm',
+        heroTitle: '苏拉曼广场的暖阳蛋糕、现烤糕点与惬意咖啡时光。',
+        heroSubtitle: '每日于亚庇 Sulaman Square Wisma D 现制。从低糖庆典蛋糕、浓郁布朗尼到暖心本地简餐，一键生成清晰的 WhatsApp 订单回执。',
+        ctaExplore: '浏览蛋糕与菜单',
+        ctaCustom: '定制蛋糕估价器',
+        hoursLabel: '每日营业 · 9:00 AM – 9:00 PM',
+        addressShort: 'Wisma D, Sulaman Square, 亚庇',
+        studioBadge: 'Sulaman Square · 亚庇创立',
+        freshPicksTitle: '明日可取 · 新鲜现货',
+        freshPicksDesc: '精选额外烘焙与人气甜点，可预约明日于 Wisma D 自取。',
+        viewAllFresh: '查看明日现货',
+        menuEyebrow: '每日烘焙与预订',
+        menuHeading: '蛋糕、糕点与咖啡厨房',
+        menuSub: '选择尺寸或冷热款式加入订单袋，几秒内即可生成结构化 WhatsApp 订单。',
+        customBadge: '告别反复私信问价',
+        customTitle: '定制蛋糕估价器',
+        customDesc: '正在筹备亚庇生日聚会、订婚礼盒或纪念日？选择尺寸、口味、奶油风格与日期，实时查看参考价格并直接发送至 WhatsApp。',
+        customRuleTitle: '提前预订与食材说明',
+        customRuleBody: '定制蛋糕需至少提前 3 天预订。所有蛋糕胚、奶油与装饰均采用清真友好 / Halal 食材。',
+        lblTier: '1. 尺寸 / 层数',
+        lblFlavor: '2. 蛋糕口味',
+        flavorChoc: '比利时巧克力 (+RM10)',
+        flavorPandan: '班兰椰糖 (+RM8)',
+        flavorBerry: '草莓奶油蛋糕 (+RM12)',
+        flavorEarl: '伯爵薰衣草 (+RM10)',
+        flavorPistachio: '开心果玫瑰 (+RM18)',
+        lblStyle: '3. 装饰风格',
+        styleMinimal: '极简韩式奶油',
+        styleFloral: '新鲜花艺 (+RM25)',
+        styleFondant: '定制翻糖 / 主题 (+RM45)',
+        lblEventDate: '4. 活动日期（至少提前 3 天）',
+        min3DayHint: '已自动设定最早可选日期为 3 天后。',
+        lblInscription: '5. 蛋糕插牌 / 写字内容',
+        inscriptionPlaceholder: '例如：Happy 21st Amina · 亚克力插牌',
+        estRangeLabel: '预估价格区间',
+        estRangeNote: '最终报价将根据复杂细节或定制插牌在 WhatsApp 确认。',
+        sendCustomWa: '发送定制蛋糕估价至 WhatsApp',
+        classBadge: '烘焙工作坊与甜品台',
+        classTitle: '动手烘焙课与私人活动',
+        classDesc: '在 Sulaman Square 工作室学习烘焙基础，或为亚庇婚礼、生日派对与企业活动预订精致甜品台。',
+        lblSession: '课程 / 活动类型',
+        sessWeekend: '周末糕点与蛋糕班',
+        sessKids: '儿童/青少年烘焙营',
+        sessEvent: '私人活动 / 甜品台',
+        lblPrefDate: '期望日期',
+        lblPax: '人数',
+        sessionNotePlaceholder: '您的称呼或备注（选填）',
+        btnEnquireWa: '通过 WhatsApp 咨询',
+        footerDesc: '位于亚庇 Sulaman Square 的手作蛋糕与咖啡馆，采用清真友好食材，提供舒适堂食与便捷 WhatsApp 接单。',
+        visitUs: '门店地址',
+        dailyHoursFull: '营业时间：每日 9:00 AM – 9:00 PM',
+        getDirections: '打开 Google 地图导航',
+        connectTitle: '联系我们',
+        bagDrawerTitle: '您的订单袋',
+        bagDrawerSub: 'Wisma D, Sulaman Square · 9:00 AM – 9:00 PM',
+        emptyBagTitle: '订单袋目前为空',
+        emptyBagDesc: '加入庆典蛋糕、布朗尼、糕点或咖啡饮品，即可生成订单回执。',
+        browseMenuBtn: '去逛菜单',
+        lblOrderNotes: '蛋糕写字 / 蜡烛 / 特别备注',
+        orderNotesPlaceholder: '例如：写 Happy Birthday Kak Ani，数字蜡烛 5',
+        lblCustName: '您的姓名 *',
+        custNamePlaceholder: '例如：Nurul Aisyah',
+        lblCustPhone: 'WhatsApp 号码 *',
+        custPhonePlaceholder: '例如：+60 12-345 6789',
+        lblFulfillment: '取货方式',
+        pickupTitle: '门店自取',
+        pickupSub: 'Wisma D, Sulaman Square',
+        deliveryTitle: '骑手配送',
+        deliveryDisabledSub: 'GrabExpress / Lalamove',
+        deliveryEnabledSub: 'GrabExpress / Lalamove 汽车配送',
+        lblPaymentMethod: '付款方式',
+        duitNowLabel: 'DuitNow QR / 转账',
+        duitNowSub: '需上传付款截图',
+        payCounterLabel: '到店付款',
+        payCounterSub: '仅限自取',
+        lblPaymentPlan: '付款方案',
+        deliveryFullLock: '配送订单需支付 100% 全款',
+        accHolderTitle: 'The AnnEdible Cakery (Maybank / DuitNow)',
+        copyAccBtn: '复制',
+        slipInstruct: '请上传转账截图以解锁生成官方电子收据。',
+        lblUploadSlip: '上传付款截图 *',
+        slipVerifiedReady: '已附加截图 · 可生成收据',
+        removeSlip: '移除',
+        subtotalLabel: '小计',
+        payNowLabel: '本次应付',
+        balanceDueLabel: '剩余尾款',
+        genReceiptBtn: '生成官方电子收据',
+        anyQuestionsNote: '有任何疑问？',
+        contactUsWaLink: '联系 WhatsApp 客服',
+        officialReceiptTag: '官方电子收据',
+        rcptTxnId: '交易编号',
+        rcptTimestamp: '生成时间',
+        rcptCustomer: '顾客信息',
+        rcptFulfill: '取货与付款',
+        rcptNoteLabel: '备注：',
+        paidNowLabel: '已付 / 本次支付',
+        rcptSlipAttached: '已附付款截图',
+        rcptVerifyNote: '发送 WhatsApp 时请一并附上此收据与截图',
+        saveReceiptBtn: '保存收据 (PNG)',
+        shareReceiptBtn: '分享收据',
+        sendTicketWaBtn: '发送订单回执至 WhatsApp',
+        addToBag: '加入订单袋',
+        addedToast: '已加入订单袋',
+        copiedToast: '账号已复制',
+        slipRequiredToast: '选择 DuitNow 付款时请先上传付款截图',
+        custRequiredToast: '请填写您的姓名与 WhatsApp 号码',
+        leadReadyTomorrow: '明日可取',
+        lead2Days: '提前 2 天预订',
+        lead3Days: '提前 3 天预订',
+        tagLessSweet: '减糖配方',
+        tagNutFree: '无坚果',
+        tagSignature: '招牌推荐'
+      }
+    };
+
+    const CATEGORIES = [
+      { id: 'all', en: 'All', zh: '全部' },
+      { id: 'fresh', en: 'Fresh Picks (Tomorrow)', zh: '明日现货' },
+      { id: 'whole', en: 'Whole Celebration Cakes', zh: '整颗庆典蛋糕' },
+      { id: 'pastries', en: 'Daily Pastries & Tarts', zh: '每日糕点与塔' },
+      { id: 'cafe', en: 'Café Meals & Drinks', zh: '咖啡简餐与饮品' }
+    ];
+
+    const MENU_ITEMS = [
+      {
+        id: 'pandan-gula-cake',
+        categories: ['all', 'fresh', 'whole'],
+        freshTomorrow: true,
+        leadKey: 'leadReadyTomorrow',
+        tags: ['tagLessSweet', 'tagSignature'],
+        titleEn: 'Pandan Gula Melaka Chiffon Cake',
+        titleZh: '班兰椰糖戚风蛋糕',
+        descEn: 'Fragrant pandan sponge layered with Borneo gula melaka caramel & light whipped cream.',
+        descZh: '清香班兰蛋糕胚搭配砂拉越椰糖焦糖与轻盈鲜奶油。',
+        img: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80',
+        variants: [
+          { labelEn: '6" (6–8 pax)', labelZh: '6寸 (6–8人)', price: 78 },
+          { labelEn: '8" (10–14 pax)', labelZh: '8寸 (10–14人)', price: 118 }
+        ]
+      },
+      {
+        id: 'belgian-ganache-cake',
+        categories: ['all', 'whole'],
+        freshTomorrow: false,
+        leadKey: 'lead2Days',
+        tags: ['tagSignature'],
+        titleEn: 'Belgian Chocolate Ganache Cake',
+        titleZh: '比利时黑巧甘纳许蛋糕',
+        descEn: 'Velvety dark cocoa sponge finished with glossy dark chocolate ganache.',
+        descZh: '浓郁可可蛋糕体淋上丝滑黑巧克力甘纳许。',
+        img: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=800&q=80',
+        variants: [
+          { labelEn: '6" (6–8 pax)', labelZh: '6寸 (6–8人)', price: 85 },
+          { labelEn: '8" (10–14 pax)', labelZh: '8寸 (10–14人)', price: 128 }
+        ]
+      },
+      {
+        id: 'strawberry-shortcake',
+        categories: ['all', 'whole'],
+        freshTomorrow: false,
+        leadKey: 'lead3Days',
+        tags: ['tagLessSweet', 'tagNutFree'],
+        titleEn: 'Cloud Strawberry Shortcake',
+        titleZh: '轻盈草莓奶油蛋糕',
+        descEn: 'Airy vanilla sponge, fresh strawberries, and low-sugar Chantilly cream.',
+        descZh: '蓬松香草蛋糕搭配新鲜草莓与低糖香缇奶油。',
+        img: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=800&q=80',
+        variants: [
+          { labelEn: '6" (6–8 pax)', labelZh: '6寸 (6–8人)', price: 88 },
+          { labelEn: '8" (10–14 pax)', labelZh: '8寸 (10–14人)', price: 132 }
+        ]
+      },
+      {
+        id: 'fudgy-brownies-box',
+        categories: ['all', 'fresh', 'pastries'],
+        freshTomorrow: true,
+        leadKey: 'leadReadyTomorrow',
+        tags: ['tagLessSweet', 'tagSignature'],
+        titleEn: 'Crinkle Fudge Brownies (Box of 6)',
+        titleZh: '酥脆裂纹浓情布朗尼 (6块装)',
+        descEn: 'Balanced-sweet dark chocolate brownies with a crisp crackly top and fudgy center.',
+        descZh: '甜度适中的黑巧布朗尼，拥有酥脆裂纹表皮与湿润内芯。',
+        img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80',
+        variants: [
+          { labelEn: 'Box of 6', labelZh: '6块礼盒', price: 36 },
+          { labelEn: 'Box of 12', labelZh: '12块礼盒', price: 68 }
+        ]
+      },
+      {
+        id: 'burnt-basque-tart',
+        categories: ['all', 'fresh', 'pastries'],
+        freshTomorrow: true,
+        leadKey: 'leadReadyTomorrow',
+        tags: ['tagLessSweet', 'tagNutFree'],
+        titleEn: 'Caramelized Basque Cheesecake',
+        titleZh: '焦香巴斯克芝士蛋糕',
+        descEn: 'Charred top, creamy molten center, and gentle sweetness.',
+        descZh: '焦香表层搭配绵密流心芝士，甜而不腻。',
+        img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80',
+        variants: [
+          { labelEn: 'Slice', labelZh: '单块', price: 16 },
+          { labelEn: 'Whole 6"', labelZh: '整颗 6寸', price: 82 }
+        ]
+      },
+      {
+        id: 'butter-croissant-set',
+        categories: ['all', 'pastries'],
+        freshTomorrow: false,
+        leadKey: 'leadReadyTomorrow',
+        tags: ['tagNutFree'],
+        titleEn: 'Flaky French Butter Croissant',
+        titleZh: '层层酥香法式牛油可颂',
+        descEn: 'Honeycomb interior with golden laminated pastry layers baked fresh each morning.',
+        descZh: '蜂窝气孔分明、层层酥脆，每日清晨新鲜出炉。',
+        img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80',
+        variants: [
+          { labelEn: '1 pc', labelZh: '1 个', price: 9.5 },
+          { labelEn: 'Box of 4', labelZh: '4 个装', price: 35 }
+        ]
+      },
+      {
+        id: 'sarawak-laksa-bowl',
+        categories: ['all', 'cafe'],
+        freshTomorrow: false,
+        leadKey: 'leadReadyTomorrow',
+        tags: ['tagSignature'],
+        titleEn: 'Aromatic Sarawak Laksa Bowl',
+        titleZh: '砂拉越香浓叻沙面',
+        descEn: 'Spiced herbal prawn-poultry broth with vermicelli, shredded chicken, egg & lime.',
+        descZh: '浓郁香料汤底配米线、鸡丝、蛋丝与酸柑，暖胃舒心。',
+        img: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80',
+        variants: [
+          { labelEn: 'Regular Bowl', labelZh: '标准碗', price: 16.9 }
+        ]
+      },
+      {
+        id: 'sulaman-latte',
+        categories: ['all', 'cafe'],
+        freshTomorrow: false,
+        leadKey: 'leadReadyTomorrow',
+        tags: ['tagLessSweet', 'tagNutFree'],
+        titleEn: 'Signature Café Latte',
+        titleZh: '招牌拿铁咖啡',
+        descEn: 'Smooth espresso folded into steamed milk to pair with cakes and pastries.',
+        descZh: '顺滑浓缩咖啡融合细腻奶泡，与蛋糕糕点绝配。',
+        img: 'https://images.unsplash.com/photo-1541167760496-162955ed8a9f?auto=format&fit=crop&w=800&q=80',
+        variants: [
+          { labelEn: 'Hot', labelZh: '热饮', price: 10 },
+          { labelEn: 'Iced', labelZh: '冰饮', price: 11.5 }
+        ]
+      }
+    ];
+
+    let currentLang = 'en';
+    let currentCategory = 'all';
+    const selectedVariantIndex = {};
+    MENU_ITEMS.forEach(item => { selectedVariantIndex[item.id] = 0; });
+
+    let orderBag = []; // { key, itemId, variantIndex, qty }
+    let fulfillmentMethod = 'pickup'; // 'pickup' | 'delivery'
+    let paymentMethod = 'duitnow'; // 'duitnow' | 'counter'
+    let paymentPlan = 'full'; // 'deposit' | 'full'
+    let paymentSlipDataUrl = '';
+    let paymentSlipFileName = '';
+    let latestReceiptData = null;
+
+    // =========================================================================
+    // 2. TOP-OF-PAGE RESET & SCROLL REVEAL
+    // =========================================================================
+    function forceScrollTop() {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    }
+
+    window.addEventListener('load', () => {
+      forceScrollTop();
+      initScrollReveal();
+      initMinDates();
+      syncDeliveryConfig();
+      renderAll();
+      updateCustomQuoteEstimate();
+      document.getElementById('currentYear').textContent = String(new Date().getFullYear());
+    });
+
+    window.addEventListener('pageshow', () => {
+      forceScrollTop();
+    });
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+    }
+
+    function initMinDates() {
+      const today = new Date();
+      // Custom cake requires min 3 days lead time
+      const minCustomDate = new Date(today);
+      minCustomDate.setDate(today.getDate() + 3);
+      const customIso = minCustomDate.toISOString().split('T')[0];
+      const customInput = document.getElementById('customEventDate');
+      customInput.min = customIso;
+      customInput.value = customIso;
+
+      // Class / event preferred date defaults to tomorrow
+      const tomorrow = new Date(today);
+      tomorrow.setDate(today.getDate() + 1);
+      const tomorrowIso = tomorrow.toISOString().split('T')[0];
+      const sessionInput = document.getElementById('sessionDate');
+      sessionInput.min = tomorrowIso;
+      sessionInput.value = tomorrowIso;
+    }
+
+    // =========================================================================
+    // 3. BILINGUAL SWITCHER (EN / 中文) & TOAST HELPER
+    // =========================================================================
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+
+      const enBtn = document.getElementById('langEnBtn');
+      const zhBtn = document.getElementById('langZhBtn');
+      if (lang === 'en') {
+        enBtn.className = 'px-2.5 py-1.5 rounded-full transition-all bg-espresso text-oat';
+        zhBtn.className = 'px-2.5 py-1.5 rounded-full transition-all text-espressoMuted hover:text-espresso';
+      } else {
+        zhBtn.className = 'px-2.5 py-1.5 rounded-full transition-all bg-espresso text-oat';
+        enBtn.className = 'px-2.5 py-1.5 rounded-full transition-all text-espressoMuted hover:text-espresso';
+      }
+
+      // Translate static text nodes
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) {
+          el.textContent = I18N[lang][key];
+        }
+      });
+
+      // Translate placeholders
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (I18N[lang][key]) {
+          el.placeholder = I18N[lang][key];
+        }
+      });
+
+      syncDeliveryConfig();
+      renderAll();
+      updateCustomQuoteEstimate();
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const textEl = document.getElementById('toastMessage');
+      textEl.textContent = msg;
+      banner.classList.remove('opacity-0', '-translate-y-2');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.remove('opacity-100', 'translate-y-0');
+        banner.classList.add('opacity-0', '-translate-y-2');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 4. MENU, FRESH PICKS STRIP & CATEGORY FILTERING
+    // =========================================================================
+    function selectCategory(catId) {
+      currentCategory = catId;
+      renderCategoryTabs();
+      renderMenuGrid();
+      if (catId === 'fresh') {
+        document.getElementById('menuGrid').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = currentCategory === cat.id;
+        const label = currentLang === 'zh' ? cat.zh : cat.en;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            onclick="selectCategory('${cat.id}')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+              active
+                ? 'bg-espresso text-oat shadow-xs'
+                : 'bg-oatCard text-espressoMuted border border-sandBorder hover:text-espresso'
+            }"
+          >
+            ${label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderFreshPicksStrip() {
+      const strip = document.getElementById('freshPicksStrip');
+      const freshItems = MENU_ITEMS.filter((i) => i.freshTomorrow);
+      strip.innerHTML = freshItems.map((item) => {
+        const title = currentLang === 'zh' ? item.titleZh : item.titleEn;
+        const v = item.variants[0];
+        const vLabel = currentLang === 'zh' ? v.labelZh : v.labelEn;
+        return `
+          <div class="min-w-[240px] sm:min-w-[270px] bg-oat border border-sandBorder rounded-2xl p-3 flex items-center gap-3 shrink-0">
+            <img
+              src="${item.img}"
+              alt="${title}"
+              onerror="this.onerror=null;this.src='https://placehold.co/160x160/F2ECE1/231F1E?text=Bake';"
+              class="w-16 h-16 rounded-xl object-cover shrink-0 border border-sandBorder"
+            />
+            <div class="min-w-0 flex-1">
+              <span class="inline-block text-[10px] font-bold bg-sageLight text-sage px-2 py-0.5 rounded-full mb-1">
+                ${I18N[currentLang].leadReadyTomorrow}
+              </span>
+              <h3 class="text-xs sm:text-sm font-bold text-espresso truncate">${title}</h3>
+              <div class="flex items-center justify-between mt-1">
+                <span class="text-xs font-semibold text-terracotta">RM ${v.price.toFixed(2)} <span class="text-[10px] font-normal text-espressoMuted">· ${vLabel}</span></span>
+                <button
+                  type="button"
+                  onclick="addToBag('${item.id}', 0)"
+                  class="text-[11px] font-bold bg-espresso hover:bg-terracotta text-oat px-2.5 py-1 rounded-full transition-colors"
+                >
+                  + ${I18N[currentLang].orderBag}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectVariant(itemId, vIdx) {
+      selectedVariantIndex[itemId] = vIdx;
+      renderMenuGrid();
+    }
+
+    function renderMenuGrid() {
+      const grid = document.getElementById('menuGrid');
+      const filtered = MENU_ITEMS.filter((item) => item.categories.includes(currentCategory));
+
+      grid.innerHTML = filtered.map((item) => {
+        const title = currentLang === 'zh' ? item.titleZh : item.titleEn;
+        const desc = currentLang === 'zh' ? item.descZh : item.descEn;
+        const leadLabel = I18N[currentLang][item.leadKey] || item.leadKey;
+        const activeIdx = selectedVariantIndex[item.id] || 0;
+        const activeVariant = item.variants[activeIdx] || item.variants[0];
+
+        const tagsHtml = item.tags.map((tKey) => {
+          const tText = I18N[currentLang][tKey] || tKey;
+          return `<span class="text-[11px] font-medium bg-oatWarm text-espressoMuted border border-sandBorder px-2.5 py-0.5 rounded-full">${tText}</span>`;
+        }).join('');
+
+        const variantsHtml = item.variants.length > 1
+          ? `<div class="flex flex-wrap gap-1.5 mt-3">
+              ${item.variants.map((v, idx) => {
+                const vText = currentLang === 'zh' ? v.labelZh : v.labelEn;
+                const isSel = idx === activeIdx;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectVariant('${item.id}', ${idx})"
+                    class="text-xs font-semibold px-3 py-1 rounded-full border transition-all ${
+                      isSel
+                        ? 'bg-espresso text-oat border-espresso'
+                        : 'bg-oat text-espressoMuted border-sandBorder hover:text-espresso'
+                    }"
+                  >
+                    ${vText}
+                  </button>
+                `;
+              }).join('')}
+            </div>`
+          : `<div class="mt-3 text-xs text-espressoMuted font-medium">${currentLang === 'zh' ? item.variants[0].labelZh : item.variants[0].labelEn}</div>`;
+
+        return `
+          <article class="bg-oatCard border border-sandBorder rounded-3xl overflow-hidden shadow-card flex flex-col justify-between hover:border-terracotta/40 transition-colors">
+            <div>
+              <div class="relative aspect-[16/10] bg-oatWarm overflow-hidden">
+                <img
+                  src="${item.img}"
+                  alt="${title}"
+                  onerror="this.onerror=null;this.src='https://placehold.co/640x400/F2ECE1/231F1E?text=AnnEdible';"
+                  class="w-full h-full object-cover"
+                />
+                <!-- Lead-Time Pill -->
+                <span class="absolute top-3 left-3 text-[11px] font-bold bg-oatCard/95 backdrop-blur-xs text-espresso border border-sandBorder px-3 py-1 rounded-full shadow-xs">
+                  ${leadLabel}
+                </span>
+              </div>
+
+              <div class="p-4 sm:p-5">
+                <div class="flex flex-wrap gap-1.5 mb-2">
+                  ${tagsHtml}
+                </div>
+                <h3 class="font-editorial text-lg font-semibold text-espresso leading-snug">${title}</h3>
+                <p class="text-xs sm:text-sm text-espressoMuted mt-1 leading-relaxed">${desc}</p>
+                ${variantsHtml}
+              </div>
+            </div>
+
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 flex items-center justify-between gap-3 border-t border-sandBorder/60">
+              <div>
+                <span class="text-[11px] text-espressoMuted block">${currentLang === 'zh' ? '价格' : 'Price'}</span>
+                <span class="text-base sm:text-lg font-bold text-espresso">RM ${activeVariant.price.toFixed(2)}</span>
+              </div>
+              <button
+                type="button"
+                onclick="addToBag('${item.id}', ${activeIdx})"
+                class="inline-flex items-center gap-1.5 bg-terracotta hover:bg-terracottaDark text-oat text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full transition-all active:scale-95"
+              >
+                <span>+</span>
+                <span>${I18N[currentLang].addToBag}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderFreshPicksStrip();
+      renderCategoryTabs();
+      renderMenuGrid();
+      renderOrderBag();
+    }
+
+    // =========================================================================
+    // 5. ORDER BAG DRAWER, FULFILLMENT & PAYMENT LOGIC
+    // =========================================================================
+    function openBagDrawer() {
+      document.getElementById('bagBackdrop').classList.remove('hidden');
+      const drawer = document.getElementById('orderBagDrawer');
+      drawer.classList.remove('drawer-closed');
+      drawer.classList.add('drawer-open');
+    }
+
+    function closeBagDrawer() {
+      const drawer = document.getElementById('orderBagDrawer');
+      drawer.classList.remove('drawer-open');
+      drawer.classList.add('drawer-closed');
+      setTimeout(() => {
+        if (drawer.classList.contains('drawer-closed')) {
+          document.getElementById('bagBackdrop').classList.add('hidden');
+        }
+      }, 280);
+    }
+
+    function addToBag(itemId, variantIdx) {
+      const key = `${itemId}__${variantIdx}`;
+      const existing = orderBag.find((entry) => entry.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        orderBag.push({ key, itemId, variantIndex: variantIdx, qty: 1 });
+      }
+      renderOrderBag();
+      showToast(I18N[currentLang].addedToast);
+    }
+
+    function updateBagQty(key, delta) {
+      const idx = orderBag.findIndex((entry) => entry.key === key);
+      if (idx === -1) return;
+      orderBag[idx].qty += delta;
+      if (orderBag[idx].qty <= 0) {
+        orderBag.splice(idx, 1);
+      }
+      renderOrderBag();
+    }
+
+    function removeBagItem(key) {
+      orderBag = orderBag.filter((entry) => entry.key !== key);
+      renderOrderBag();
+    }
+
+    function getBagSubtotal() {
+      return orderBag.reduce((sum, entry) => {
+        const item = MENU_ITEMS.find((m) => m.id === entry.itemId);
+        if (!item) return sum;
+        const variant = item.variants[entry.variantIndex] || item.variants[0];
+        return sum + variant.price * entry.qty;
+      }, 0);
+    }
+
+    function syncDeliveryConfig() {
+      const delBtn = document.getElementById('fulfillDeliveryBtn');
+      const badge = document.getElementById('deliveryStatusBadge');
+      const subText = document.getElementById('deliverySubText');
+
+      if (!DELIVERY_ENABLED) {
+        fulfillmentMethod = 'pickup';
+        delBtn.disabled = true;
+        delBtn.classList.add('opacity-65', 'cursor-not-allowed');
+        badge.textContent = currentLang === 'zh' ? '即将推出' : 'Coming Soon';
+        subText.textContent = I18N[currentLang].deliveryDisabledSub;
+      } else {
+        delBtn.disabled = false;
+        delBtn.classList.remove('opacity-65', 'cursor-not-allowed');
+        badge.textContent = currentLang === 'zh' ? '已开通' : 'Available';
+        badge.className = 'text-[10px] px-1.5 py-0.5 rounded-full bg-sageLight text-sage font-bold';
+        subText.textContent = I18N[currentLang].deliveryEnabledSub;
+      }
+    }
+
+    function setFulfillmentMethod(method) {
+      if (method === 'delivery' && !DELIVERY_ENABLED) return;
+      fulfillmentMethod = method;
+
+      const pickupBtn = document.getElementById('fulfillPickupBtn');
+      const delBtn = document.getElementById('fulfillDeliveryBtn');
+      const counterBtn = document.getElementById('payCounterBtn');
+      const lockNote = document.getElementById('paymentPlanLockNote');
+      const depositBtn = document.getElementById('planDepositBtn');
+
+      if (fulfillmentMethod === 'pickup') {
+        pickupBtn.className = 'p-3 rounded-2xl border text-left transition-all bg-espresso text-oat border-espresso';
+        delBtn.className = 'p-3 rounded-2xl border text-left transition-all bg-oat text-espressoMuted border-sandBorder';
+        counterBtn.disabled = false;
+        counterBtn.classList.remove('opacity-45', 'cursor-not-allowed');
+        lockNote.classList.add('hidden');
+        depositBtn.disabled = false;
+        depositBtn.classList.remove('opacity-45', 'cursor-not-allowed');
+      } else {
+        // Delivery strictly locks payment to 100% Full Payment with Pay at Counter disabled
+        delBtn.className = 'p-3 rounded-2xl border text-left transition-all bg-espresso text-oat border-espresso';
+        pickupBtn.className = 'p-3 rounded-2xl border text-left transition-all bg-oat text-espressoMuted border-sandBorder';
+        paymentMethod = 'duitnow';
+        paymentPlan = 'full';
+        counterBtn.disabled = true;
+        counterBtn.classList.add('opacity-45', 'cursor-not-allowed');
+        lockNote.classList.remove('hidden');
+        depositBtn.disabled = true;
+        depositBtn.classList.add('opacity-45', 'cursor-not-allowed');
+      }
+
+      syncPaymentUI();
+      updateTotalsDisplay();
+    }
+
+    function setPaymentMethod(method) {
+      if (method === 'counter' && fulfillmentMethod === 'delivery') return;
+      paymentMethod = method;
+      syncPaymentUI();
+      updateTotalsDisplay();
+    }
+
+    function setPaymentPlan(plan) {
+      if (plan === 'deposit' && fulfillmentMethod === 'delivery') return;
+      paymentPlan = plan;
+      syncPaymentUI();
+      updateTotalsDisplay();
+    }
+
+    function syncPaymentUI() {
+      const duitBtn = document.getElementById('payDuitNowBtn');
+      const counterBtn = document.getElementById('payCounterBtn');
+      const depositContainer = document.getElementById('depositModeContainer');
+      const duitPanel = document.getElementById('duitNowPanel');
+      const depBtn = document.getElementById('planDepositBtn');
+      const fullBtn = document.getElementById('planFullBtn');
+
+      if (paymentMethod === 'duitnow') {
+        duitBtn.className = 'p-3 rounded-2xl border text-left transition-all bg-oatWarm border-terracotta text-espresso';
+        counterBtn.className = 'p-3 rounded-2xl border text-left transition-all bg-oat border-sandBorder text-espressoMuted';
+        depositContainer.classList.remove('hidden');
+        duitPanel.classList.remove('hidden');
+      } else {
+        counterBtn.className = 'p-3 rounded-2xl border text-left transition-all bg-oatWarm border-terracotta text-espresso';
+        duitBtn.className = 'p-3 rounded-2xl border text-left transition-all bg-oat border-sandBorder text-espressoMuted';
+        depositContainer.classList.add('hidden');
+        duitPanel.classList.add('hidden');
+      }
+
+      if (paymentPlan === 'deposit') {
+        depBtn.className = 'py-2 px-3 rounded-xl text-xs font-semibold border transition-all bg-terracotta border-terracotta text-oat';
+        fullBtn.className = 'py-2 px-3 rounded-xl text-xs font-semibold border transition-all bg-oatCard border-sandBorder text-espresso';
+      } else {
+        fullBtn.className = 'py-2 px-3 rounded-xl text-xs font-semibold border transition-all bg-terracotta border-terracotta text-oat';
+        depBtn.className = 'py-2 px-3 rounded-xl text-xs font-semibold border transition-all bg-oatCard border-sandBorder text-espresso';
+      }
+
+      updateReceiptButtonState();
+    }
+
+    function copyAccountNumber() {
+      const acc = document.getElementById('bankAccountNumber').textContent.trim();
+      const tempInput = document.createElement('input');
+      tempInput.value = acc;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        // Fallback ignored
+      }
+      document.body.removeChild(tempInput);
+      showToast(I18N[currentLang].copiedToast);
+    }
+
+    function handleSlipUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      paymentSlipFileName = file.name;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        paymentSlipDataUrl = e.target.result;
+        document.getElementById('slipPreviewImg').src = paymentSlipDataUrl;
+        document.getElementById('slipFileName').textContent = paymentSlipFileName;
+        document.getElementById('slipPreviewWrapper').classList.remove('hidden');
+        updateReceiptButtonState();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearPaymentSlip() {
+      paymentSlipDataUrl = '';
+      paymentSlipFileName = '';
+      document.getElementById('paymentSlipInput').value = '';
+      document.getElementById('slipPreviewWrapper').classList.add('hidden');
+      updateReceiptButtonState();
+    }
+
+    function updateReceiptButtonState() {
+      const btn = document.getElementById('generateReceiptBtn');
+      if (!btn) return;
+      if (paymentMethod === 'duitnow' && !paymentSlipDataUrl) {
+        btn.disabled = true;
+      } else {
+        btn.disabled = false;
+      }
+    }
+
+    function updateTotalsDisplay() {
+      const subtotal = getBagSubtotal();
+      let payNow = subtotal;
+      let balanceDue = 0;
+
+      if (paymentMethod === 'duitnow' && fulfillmentMethod === 'pickup' && paymentPlan === 'deposit') {
+        payNow = Number((subtotal * 0.5).toFixed(2));
+        balanceDue = Number((subtotal - payNow).toFixed(2));
+      } else if (paymentMethod === 'counter') {
+        payNow = 0;
+        balanceDue = subtotal;
+      }
+
+      document.getElementById('bagSubtotalText').textContent = `RM ${subtotal.toFixed(2)}`;
+      document.getElementById('payNowAmountText').textContent = `RM ${payNow.toFixed(2)}`;
+      document.getElementById('balanceDueAmountText').textContent = `RM ${balanceDue.toFixed(2)}`;
+    }
+
+    function renderOrderBag() {
+      const totalQty = orderBag.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('bagCountBadge').textContent = String(totalQty);
+
+      const listEl = document.getElementById('bagItemsList');
+      const emptyEl = document.getElementById('bagEmptyState');
+      const checkoutEl = document.getElementById('checkoutSection');
+
+      if (orderBag.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        checkoutEl.classList.add('hidden');
+        updateTotalsDisplay();
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      checkoutEl.classList.remove('hidden');
+
+      listEl.innerHTML = orderBag.map((entry) => {
+        const item = MENU_ITEMS.find((m) => m.id === entry.itemId);
+        if (!item) return '';
+        const variant = item.variants[entry.variantIndex] || item.variants[0];
+        const title = currentLang === 'zh' ? item.titleZh : item.titleEn;
+        const vLabel = currentLang === 'zh' ? variant.labelZh : variant.labelEn;
+        const lineTotal = variant.price * entry.qty;
+
+        return `
+          <div class="bg-oat border border-sandBorder rounded-2xl p-3 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <h4 class="text-xs sm:text-sm font-bold text-espresso truncate">${title}</h4>
+              <p class="text-[11px] text-espressoMuted">${vLabel} · RM ${variant.price.toFixed(2)}</p>
+              <p class="text-xs font-semibold text-terracotta mt-0.5">RM ${lineTotal.toFixed(2)}</p>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onclick="updateBagQty('${entry.key}', -1)"
+                aria-label="Decrease quantity"
+                class="w-7 h-7 rounded-full bg-oatCard border border-sandBorder text-espresso font-bold text-xs flex items-center justify-center hover:bg-oatWarm"
+              >
+                -
+              </button>
+              <span class="w-5 text-center text-xs font-bold text-espresso">${entry.qty}</span>
+              <button
+                type="button"
+                onclick="updateBagQty('${entry.key}', 1)"
+                aria-label="Increase quantity"
+                class="w-7 h-7 rounded-full bg-oatCard border border-sandBorder text-espresso font-bold text-xs flex items-center justify-center hover:bg-oatWarm"
+              >
+                +
+              </button>
+              <button
+                type="button"
+                onclick="removeBagItem('${entry.key}')"
+                aria-label="Remove item"
+                class="ml-1 text-espressoMuted hover:text-terracotta text-sm font-bold px-1"
+              >
+                &times;
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      syncPaymentUI();
+      updateTotalsDisplay();
+    }
+
+    // =========================================================================
+    // 6. OFFICIAL E-RECEIPT GENERATION, PNG EXPORT, SHARE & WHATSAPP
+    // =========================================================================
+    function generateOfficialReceipt() {
+      const custName = document.getElementById('customerName').value.trim();
+      const custPhone = document.getElementById('customerPhone').value.trim();
+
+      if (!custName || !custPhone) {
+        showToast(I18N[currentLang].custRequiredToast);
+        return;
+      }
+
+      if (paymentMethod === 'duitnow' && !paymentSlipDataUrl) {
+        showToast(I18N[currentLang].slipRequiredToast);
+        return;
+      }
+
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const rand4 = String(Math.floor(1000 + Math.random() * 9000));
+      const txnId = `ANN-${yyyy}${mm}${dd}-${rand4}`;
+      const timestampStr = now.toLocaleString(currentLang === 'zh' ? 'zh-CN' : 'en-MY', {
+        dateStyle: 'medium',
+        timeStyle: 'short'
+      });
+
+      const subtotal = getBagSubtotal();
+      let payNow = subtotal;
+      let balanceDue = 0;
+
+      if (paymentMethod === 'duitnow' && fulfillmentMethod === 'pickup' && paymentPlan === 'deposit') {
+        payNow = Number((subtotal * 0.5).toFixed(2));
+        balanceDue = Number((subtotal - payNow).toFixed(2));
+      } else if (paymentMethod === 'counter') {
+        payNow = 0;
+        balanceDue = subtotal;
+      }
+
+      const notes = document.getElementById('orderNotes').value.trim();
+      const lines = orderBag.map((entry) => {
+        const item = MENU_ITEMS.find((m) => m.id === entry.itemId);
+        const variant = item.variants[entry.variantIndex] || item.variants[0];
+        const title = currentLang === 'zh' ? item.titleZh : item.titleEn;
+        const vLabel = currentLang === 'zh' ? variant.labelZh : variant.labelEn;
+        return {
+          name: `${title} (${vLabel})`,
+          qty: entry.qty,
+          amount: variant.price * entry.qty
+        };
+      });
+
+      const fulfillSummary = `${fulfillmentMethod === 'pickup' ? 'Self-Pickup @ Wisma D' : 'Delivery'} · ${
+        paymentMethod === 'duitnow'
+          ? `DuitNow (${paymentPlan === 'deposit' ? '50% Deposit' : '100% Full'})`
+          : 'Pay at Counter'
+      }`;
+
+      latestReceiptData = {
+        txnId,
+        timestampStr,
+        custName,
+        custPhone,
+        fulfillSummary,
+        lines,
+        notes,
+        subtotal,
+        payNow,
+        balanceDue,
+        hasSlip: paymentMethod === 'duitnow' && Boolean(paymentSlipDataUrl),
+        slipDataUrl: paymentSlipDataUrl
+      };
+
+      // Populate Modal DOM
+      document.getElementById('rcptIdVal').textContent = txnId;
+      document.getElementById('rcptTimeVal').textContent = timestampStr;
+      document.getElementById('rcptCustVal').textContent = `${custName} (${custPhone})`;
+      document.getElementById('rcptFulfillVal').textContent = fulfillSummary;
+
+      document.getElementById('rcptItemsList').innerHTML = lines
+        .map(
+          (l) => `<div class="flex justify-between gap-2">
+            <span class="text-espresso">${l.qty}x ${l.name}</span>
+            <span class="font-semibold text-espresso shrink-0">RM ${l.amount.toFixed(2)}</span>
+          </div>`
+        )
+        .join('');
+
+      const noteRow = document.getElementById('rcptNoteRow');
+      if (notes) {
+        noteRow.classList.remove('hidden');
+        document.getElementById('rcptNoteVal').textContent = notes;
+      } else {
+        noteRow.classList.add('hidden');
+      }
+
+      document.getElementById('rcptPaidNowVal').textContent = `RM ${payNow.toFixed(2)}`;
+      document.getElementById('rcptBalanceVal').textContent = `RM ${balanceDue.toFixed(2)}`;
+
+      const slipBox = document.getElementById('rcptSlipThumbBox');
+      if (latestReceiptData.hasSlip) {
+        slipBox.classList.remove('hidden');
+        document.getElementById('rcptSlipThumbImg').src = latestReceiptData.slipDataUrl;
+      } else {
+        slipBox.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('receiptModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('receiptModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveReceiptAsPng() {
+      if (!latestReceiptData) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = 720;
+      canvas.height = 820;
+      const ctx = canvas.getContext('2d');
+
+      // Background
+      ctx.fillStyle = '#FAF7F2';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Card border
+      ctx.fillStyle = '#FFFDF9';
+      ctx.strokeStyle = '#E5DDD0';
+      ctx.lineWidth = 3;
+      ctx.fillRect(36, 36, canvas.width - 72, canvas.height - 72);
+      ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
+
+      ctx.fillStyle = '#231F1E';
+      ctx.font = 'bold 28px Georgia, serif';
+      ctx.fillText('The AnnEdible Cakery', 68, 92);
+
+      ctx.fillStyle = '#635A56';
+      ctx.font = '16px sans-serif';
+      ctx.fillText('Wisma D, Sulaman Square, 88450 Kota Kinabalu', 68, 120);
+      ctx.fillText('Official E-Receipt · Muslim-Friendly Ingredients', 68, 144);
+
+      ctx.strokeStyle = '#E5DDD0';
+      ctx.beginPath();
+      ctx.moveTo(68, 168);
+      ctx.lineTo(canvas.width - 68, 168);
+      ctx.stroke();
+
+      let y = 205;
+      ctx.fillStyle = '#231F1E';
+      ctx.font = 'bold 17px sans-serif';
+      ctx.fillText(`Txn ID: ${latestReceiptData.txnId}`, 68, y);
+      y += 28;
+      ctx.font = '15px sans-serif';
+      ctx.fillStyle = '#635A56';
+      ctx.fillText(`Time: ${latestReceiptData.timestampStr}`, 68, y);
+      y += 28;
+      ctx.fillText(`Customer: ${latestReceiptData.custName} (${latestReceiptData.custPhone})`, 68, y);
+      y += 28;
+      ctx.fillText(`Mode: ${latestReceiptData.fulfillSummary}`, 68, y);
+      y += 38;
+
+      ctx.fillStyle = '#231F1E';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText('Items:', 68, y);
+      y += 26;
+
+      ctx.font = '15px sans-serif';
+      latestReceiptData.lines.forEach((line) => {
+        ctx.fillText(`• ${line.qty}x ${line.name} — RM ${line.amount.toFixed(2)}`, 76, y);
+        y += 25;
+      });
+
+      if (latestReceiptData.notes) {
+        y += 10;
+        ctx.fillStyle = '#635A56';
+        ctx.fillText(`Notes: ${latestReceiptData.notes}`, 68, y);
+        y += 28;
+      }
+
+      y += 14;
+      ctx.strokeStyle = '#E5DDD0';
+      ctx.beginPath();
+      ctx.moveTo(68, y);
+      ctx.lineTo(canvas.width - 68, y);
+      ctx.stroke();
+      y += 34;
+
+      ctx.fillStyle = '#C86D51';
+      ctx.font = 'bold 20px sans-serif';
+      ctx.fillText(`Paid Now: RM ${latestReceiptData.payNow.toFixed(2)}`, 68, y);
+      y += 30;
+      ctx.fillStyle = '#231F1E';
+      ctx.font = 'bold 17px sans-serif';
+      ctx.fillText(`Balance Due: RM ${latestReceiptData.balanceDue.toFixed(2)}`, 68, y);
+
+      y += 60;
+      ctx.fillStyle = '#635A56';
+      ctx.font = '14px sans-serif';
+      ctx.fillText('WhatsApp: +60 16-631 6314 · Daily 9:00 AM – 9:00 PM', 68, y);
+
+      const link = document.createElement('a');
+      link.download = `${latestReceiptData.txnId}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast(`${latestReceiptData.txnId}.png saved`);
+    }
+
+    function shareReceipt() {
+      if (!latestReceiptData) return;
+      const summaryText = buildWhatsAppTicketText();
+      if (navigator.share) {
+        navigator.share({
+          title: `Receipt ${latestReceiptData.txnId}`,
+          text: summaryText
+        }).catch(() => {});
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = summaryText;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(ta);
+        showToast('Receipt text copied');
+      }
+    }
+
+    function buildWhatsAppTicketText() {
+      const r = latestReceiptData;
+      const itemLines = r.lines.map((l) => `- ${l.qty}x ${l.name} (RM ${l.amount.toFixed(2)})`).join('\n');
+      return [
+        `*THE ANNEDIBLE CAKERY — ORDER TICKET*`,
+        `Txn ID: ${r.txnId}`,
+        `Customer: ${r.custName} (${r.custPhone})`,
+        `Fulfillment & Payment: ${r.fulfillSummary}`,
+        `Items:\n${itemLines}`,
+        r.notes ? `Notes: ${r.notes}` : '',
+        `Subtotal: RM ${r.subtotal.toFixed(2)}`,
+        `Paid Now: RM ${r.payNow.toFixed(2)}`,
+        `Balance Due: RM ${r.balanceDue.toFixed(2)}`,
+        r.hasSlip ? `Payment Slip: Attached in chat` : ''
+      ]
+        .filter(Boolean)
+        .join('\n');
+    }
+
+    function sendOrderTicketToWhatsApp() {
+      if (!latestReceiptData) return;
+      const text = encodeURIComponent(buildWhatsAppTicketText());
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 7. CUSTOM CAKE QUOTE BUILDER & BAKING CLASS / EVENT ENQUIRY
+    // =========================================================================
+    let selectedCustomBase = 115;
+    let selectedCustomTierLabel = '6"';
+
+    function selectCustomTier(btn) {
+      document.querySelectorAll('.custom-tier-btn').forEach((el) => {
+        el.className = 'custom-tier-btn py-2.5 px-3 rounded-2xl border text-xs sm:text-sm font-semibold transition-all bg-oat text-espresso border-sandBorder hover:border-espresso/40';
+      });
+      btn.className = 'custom-tier-btn py-2.5 px-3 rounded-2xl border text-xs sm:text-sm font-semibold transition-all bg-espresso text-oat border-espresso';
+      selectedCustomBase = Number(btn.getAttribute('data-base')) || 115;
+      selectedCustomTierLabel = btn.getAttribute('data-tier') || '6"';
+      updateCustomQuoteEstimate();
+    }
+
+    function updateCustomQuoteEstimate() {
+      const flavorSel = document.getElementById('customFlavor');
+      const styleSel = document.getElementById('customStyle');
+      const flavorAdd = Number(flavorSel.options[flavorSel.selectedIndex].getAttribute('data-add')) || 0;
+      const styleAdd = Number(styleSel.options[styleSel.selectedIndex].getAttribute('data-add')) || 0;
+
+      const low = selectedCustomBase + flavorAdd + styleAdd;
+      const high = low + 25;
+      document.getElementById('customPriceRange').textContent = `RM ${low} – RM ${high}`;
+    }
+
+    function submitCustomCakeQuote(e) {
+      e.preventDefault();
+      const dateInput = document.getElementById('customEventDate');
+      if (!dateInput.value || dateInput.value < dateInput.min) {
+        showToast(currentLang === 'zh' ? '请至少提前 3 天选择日期' : 'Please pick a date at least 3 days ahead');
+        return;
+      }
+
+      const flavorSel = document.getElementById('customFlavor');
+      const styleSel = document.getElementById('customStyle');
+      const flavorText = flavorSel.options[flavorSel.selectedIndex].text;
+      const styleText = styleSel.options[styleSel.selectedIndex].text;
+      const inscription = document.getElementById('customInscription').value.trim() || 'None';
+      const estRange = document.getElementById('customPriceRange').textContent;
+
+      const msg = [
+        `*CUSTOM CAKE QUOTE REQUEST — THE ANNEDIBLE CAKERY*`,
+        `Tier / Size: ${selectedCustomTierLabel}`,
+        `Base Flavor: ${flavorText}`,
+        `Design Style: ${styleText}`,
+        `Event Date: ${dateInput.value}`,
+        `Topper / Inscription: ${inscription}`,
+        `Estimated Range: ${estRange}`
+      ].join('\n');
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function submitClassBooking(e) {
+      e.preventDefault();
+      const sessionSel = document.getElementById('sessionType');
+      const sessionText = sessionSel.options[sessionSel.selectedIndex].text;
+      const prefDate = document.getElementById('sessionDate').value;
+      const pax = document.getElementById('sessionPax').value;
+      const note = document.getElementById('sessionNote').value.trim();
+
+      const msg = [
+        `*BAKING CLASS / EVENT ENQUIRY — THE ANNEDIBLE CAKERY*`,
+        `Session / Event Type: ${sessionText}`,
+        `Preferred Date: ${prefDate}`,
+        `Pax / Guests: ${pax}`,
+        note ? `Name / Notes: ${note}` : ''
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+  </script>
+</body>
+</html>
